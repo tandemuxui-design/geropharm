@@ -592,7 +592,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+
   /* волны по силуэту от активного мяча */
   sc.amp=(sc.amp||0)+(1-(sc.amp||0))*Math.min(1,dt*2.5);if(sc.src!==actB){sc.src=actB;sc.wt=0;}sc.wt=(sc.wt||0)+dt;
   {const S=sc.src,SP=110,GAP=130,NR=8;
-   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*Math.sin(Math.PI*Math.min(1,life*1.15))*(1-life*.55);
+   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*(S.a===0?Math.min(1,r/18)*Math.min(1,(1-life)*4):Math.sin(Math.PI*Math.min(1,life*1.15)))*(1-life*.55);
     for(const [arr,o] of [[sc.r1,1],[sc.r2,.75]]){const c=arr[j];c.setAttribute('cx',S.x.toFixed(1));c.setAttribute('cy',S.y.toFixed(1));c.setAttribute('r',Math.max(1,r).toFixed(1));c.setAttribute('stroke',S.col);c.setAttribute('stroke-opacity',(op*o).toFixed(3));}}}}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
@@ -681,7 +681,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+
   /* волны по силуэту от активного мяча */
   sc.amp=(sc.amp||0)+(1-(sc.amp||0))*Math.min(1,dt*2.5);if(sc.src!==actB){sc.src=actB;sc.wt=0;}sc.wt=(sc.wt||0)+dt;
   {const S=sc.src,SP=110,GAP=130,NR=8;
-   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*Math.sin(Math.PI*Math.min(1,life*1.15))*(1-life*.55);
+   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*(S.a===0?Math.min(1,r/18)*Math.min(1,(1-life)*4):Math.sin(Math.PI*Math.min(1,life*1.15)))*(1-life*.55);
     for(const [arr,o] of [[sc.r1,1],[sc.r2,.75]]){const c=arr[j];c.setAttribute('cx',S.x.toFixed(1));c.setAttribute('cy',S.y.toFixed(1));c.setAttribute('r',Math.max(1,r).toFixed(1));c.setAttribute('stroke',S.col);c.setAttribute('stroke-opacity',(op*o).toFixed(3));}}}}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
@@ -704,7 +704,7 @@ const BALLS=[
  {img:'epi',col:'#6e8f2e',c:[1347.5,284.7],d:127,a:4,name:'Эпифамин',side:'t'}];
 const ORDER=[0,1,2,3];
 /* пунктир — круг из макета; импульс Церебрамин → Вазаламин → Супренамин (в руке) → Эпифамин */
-const EL={cx:1053,cy:482,rx:366,ry:365,a0:142.47,ang:[142.47,49.67,2.52,-33.89]};
+const EL={cx:1053,cy:482,rx:366,ry:365,a0:142.47,ang:[142.47,49.67,2.52,-33.89],via:[1132.6,485.5]};
 const OV={t:{'Эпифамин':{side:'t'},'Супренамин':{side:'t'},'Вазаламин':{side:'b'}},m:{'Эпифамин':{side:'t'},'Церебрамин':{side:'b'},'Вазаламин':{side:'b'},'Супренамин':{side:'t'}}};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hx=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
@@ -738,10 +738,18 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+
  for(const sc of scenes){if(!sc.vis||!sc.svg.getBoundingClientRect().width)continue;
   for(const b of sc.B){const p=b.i*1.37;
    b.x=b.c[0]+(still?0:Math.cos(T*.9+p)*b.a*.45);b.y=b.c[1]+(still?0:Math.sin(T*1.25+p)*b.a);}
+  /* круг из макета, но между Вазаламином и Эпифамином пунктир заходит в мяч Супренамина в руке */
   const pts=[],segStart=[];let L=0,d='';
-  for(let k=0;k<=360;k++){const th=(EL.a0-k)*Math.PI/180,x=EL.cx+EL.rx*Math.cos(th),y=EL.cy+EL.ry*Math.sin(th);
-   if(pts.length){const q=pts[pts.length-1];L+=Math.hypot(x-q[0],y-q[1]);}pts.push([x,y,L]);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
-  EL.ang.forEach(g=>segStart.push(pts[Math.round(((EL.a0-g)%360+360)%360)][2]));
+  const add=(x,y)=>{if(pts.length){const q=pts[pts.length-1];L+=Math.hypot(x-q[0],y-q[1]);}pts.push([x,y,L]);d+=(pts.length>1?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);};
+  const E=t=>[EL.cx+EL.rx*Math.cos(t*Math.PI/180),EL.cy+EL.ry*Math.sin(t*Math.PI/180)],A=EL.ang;
+  const herm=(p0,p1,m0,m1)=>{for(let k=1;k<=30;k++){const u=k/30,u2=u*u,u3=u2*u,h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;
+   add(h00*p0[0]+h10*m0[0]+h01*p1[0]+h11*m1[0],h00*p0[1]+h10*m0[1]+h01*p1[1]+h11*m1[1]);}};
+  segStart.push(0);for(let t=A[0];t>A[1];t-=1)add(...E(t));
+  const P0=E(A[1]),P1=EL.via,P2=E(A[3]);add(...P0);segStart.push(L);
+  const mid=[(P2[0]-P0[0])*.5,(P2[1]-P0[1])*.5];
+  herm(P0,P1,[(P1[0]-P0[0])*.8,(P1[1]-P0[1])*.8],mid);segStart.push(L);
+  herm(P1,P2,mid,[(P2[0]-P1[0])*.8,(P2[1]-P1[1])*.8]);segStart.push(L);
+  for(let t=A[3]-1;t>A[0]-360;t-=1)add(...E(t));
   sc.link.setAttribute('d',d+'Z');sc.link.setAttribute('stroke-dashoffset',(still?0:-T*8).toFixed(1));
   /* импульс: позиция в долях круга; при наведении подтягивается к нужному мячу */
   const segF=j=>segStart[j]/L;
@@ -770,7 +778,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+
   /* волны по силуэту от активного мяча */
   sc.amp=(sc.amp||0)+(1-(sc.amp||0))*Math.min(1,dt*2.5);if(sc.src!==actB){sc.src=actB;sc.wt=0;}sc.wt=(sc.wt||0)+dt;
   {const S=sc.src,SP=110,GAP=130,NR=8;
-   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*Math.sin(Math.PI*Math.min(1,life*1.15))*(1-life*.55);
+   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=Math.min(1,sc.wt*1.2)*(S.a===0?Math.min(1,r/18)*Math.min(1,(1-life)*4):Math.sin(Math.PI*Math.min(1,life*1.15)))*(1-life*.55);
     for(const [arr,o] of [[sc.r1,1],[sc.r2,.75]]){const c=arr[j];c.setAttribute('cx',S.x.toFixed(1));c.setAttribute('cy',S.y.toFixed(1));c.setAttribute('r',Math.max(1,r).toFixed(1));c.setAttribute('stroke',S.col);c.setAttribute('stroke-opacity',(op*o).toFixed(3));}}}}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
