@@ -397,6 +397,8 @@ ul{list-style:none;padding:0}
 .prod__img img{width:400px;height:400px;border-radius:50%;box-shadow:0 5px 12px rgba(107,84,69,.18)}
 .prod__info{display:flex;flex-direction:column;gap:24px}
 .prod__title{display:flex;flex-direction:column;gap:8px}
+.prod__logo{align-self:flex-start;margin-bottom:8px;display:flex;flex-direction:column}
+.prod__logo span{max-width:220px;padding-left:63px}
 .prod__title .t-h3{color:var(--text-sub)}
 .specs{margin:0}
 .specs__row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -411,6 +413,7 @@ ul{list-style:none;padding:0}
 }
 @media (max-width:599px){
   .prod{grid-template-columns:1fr;padding:24px;gap:24px}
+  .prod__logo{margin-bottom:0}
   .prod__img{display:flex;justify-content:center}
   .prod__img img{width:220px;height:220px}
   .specs__row{grid-template-columns:1fr;gap:2px}
@@ -529,6 +532,7 @@ ul{list-style:none;padding:0}
 <section class="prod wide">
   <div class="prod__img"><img src="img/vaz/vaz-pack.webp" width="400" height="400" alt="Вазаламин Классик"></div>
   <div class="prod__info">
+    <a class="prod__logo mnav__logo" href="#"><img src="img/neuro/c5a3cbf4606e.webp" alt="Цитамины"><span>импульс для работы органов и тканей</span></a>
     <div class="prod__title"><h1 class="t-h1">Вазаламин Классик®</h1><p class="t-h3">Биорегулятор сосудов</p></div>
     <p class="t-bodyl">Для улучшения транспортной функции сосудов в рамках комплексного применения Цитаминов, а также как самостоятельное средство при атеросклерозе, гипертонии и для стимуляции питания клеток кожи и волос</p>
     <dl class="specs"><div class="specs__row"><dt class="t-cap">Назначение</dt><dd class="t-body">Рекомендуется для восстановления микроциркуляции крови в различных органах и тканях, активный пептидный комплекс способствует нормализации и улучшению состояния сосудистой системы</dd></div><div class="specs__row"><dt class="t-cap">Форма выпуска</dt><dd class="t-body">40 таблеток по 155 мг</dd></div><div class="specs__row"><dt class="t-cap">Порядок отпуска из аптек</dt><dd class="t-body">Без рецепта</dd></div><div class="specs__row"><dt class="t-cap">Производитель</dt><dd class="t-body">ООО «НЭКСТ Био»</dd></div><div class="specs__row"><dt class="t-cap">Страна производства</dt><dd class="t-body">Российская Федерация</dd></div></dl>
