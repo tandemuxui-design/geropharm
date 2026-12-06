@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цитамины: применение, инструкция, где купить</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/* Цитамины — статья. Токены из ДС Figma «Цитамины визуал» (Цитамины/Сайт/…, Цитамины/Inter/…) */
+:root{
+  --text-main:#24272b; --text-body:#3f4a45; --text-second:#6e6963; --text-sub:#2b2826;
+  --text-caption:#7c8790; --text-caption-warm:#7c8681; --text-placeholder:#8a949c; --text-accent:#b8572f;
+  --text-logo:#3a2a22; --text-descriptor:#967866; --text-desc:#5e6870; --white:#fff;
+  --bg-page:#f4f6f9; --bg-card:#fff; --bg-beige:#f2ede8; --bg-number:#f4f2ee; --bg-cover:#f4e7dd; --bg-dark:#3a2a22;
+  --line:rgba(43,40,38,.10); --line-faq:rgba(43,40,38,.20); --line-tag:#e6e3dd; --line-orbit:rgba(43,38,34,.35);
+  --btn-dark:#3a3836; --btn-dark-hover:#24211f; --btn-light:#f2ede8; --btn-light-hover:#e8e0d8; --menu-active:#9e8270; --strip-arrow:#a29b95;
+  --shadow-menu:0 16px 40px rgba(58,56,54,.14);
+  --col:800px; --wide:1136px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg-page);color:var(--text-main);font:400 16px/24px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+p,h1,h2,h3,ul{margin:0}
+ul{list-style:none;padding:0}
+
+/* type */
+.t-h1{font-weight:700;font-size:32px;line-height:38px;text-transform:uppercase}
+.t-h2{font-weight:700;font-size:32px;line-height:40px;text-transform:uppercase}
+.t-h3{font-weight:700;font-size:22px;line-height:28px;color:var(--text-sub)}
+.t-lead{font-size:20px;line-height:30px}
+.t-bodyl{font-size:18px;line-height:27px;color:var(--text-body)}
+.t-body{font-size:16px;line-height:24px;color:var(--text-body)}
+.t-cap{font-size:14px;line-height:20px}
+.t-stat{font-weight:700;font-size:40px;line-height:48px}
+.two{color:var(--text-main)} .two span{color:var(--text-second)}
+@media (max-width:1023px){.t-h1,.t-h2{font-size:20px;line-height:27px}}
+
+/* page frame */
+.page{position:relative;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.glow--m{display:none}
+@media (max-width:599px){.glow{display:none}.glow--m{display:block}}
+.content{position:relative;z-index:1}
+.top{display:flex;flex-direction:column;align-items:center;padding:60px 0 0}
+.top>.head{width:min(var(--wide),100%)}
+.body{display:flex;flex-direction:column;align-items:center;gap:48px;padding:48px 0 130px}
+.body>*{width:min(var(--col),100%)}
+.body>.wide{width:min(var(--wide),100%)}
+@media (max-width:1023px){
+  .top{padding:24px 32px 0;align-items:stretch;gap:16px}
+  .top>.head{width:100%}
+  .body{padding:60px 32px 48px;align-items:stretch}
+  .body>*,.body>.wide{width:100%}
+}
+@media (max-width:599px){
+  .top{padding:16px 16px 0}
+  .body{padding:32px 16px 48px}
+}
+
+/* nav desktop */
+.nav{background:var(--white);padding:13px 84px}
+.nav__in{max-width:var(--wide);margin:0 auto;display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:12px;height:52px;padding:14px 24px;border-radius:16px;font-size:14px;line-height:20px;color:var(--text-main);transition:background .2s}
+.pill:hover{background:var(--bg-beige)}
+.pill.is-active{background:var(--menu-active);color:var(--white)}
+.search{flex:1;display:flex;align-items:center;gap:12px;height:52px;padding:14px 24px;border-radius:16px;background:var(--white);color:var(--text-placeholder);font-size:14px;line-height:20px}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;color:var(--text-main)}
+.search input::placeholder{color:var(--text-placeholder)}
+.btn-buy{display:inline-flex;align-items:center;gap:12px;height:52px;padding:8px 8px 8px 24px;border-radius:24px;background:var(--btn-dark);color:var(--white);font-size:14px;line-height:20px;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.btn-buy:hover{background:var(--btn-dark-hover);box-shadow:0 10px 24px -12px rgba(58,56,54,.6)}
+.btn-buy .arr{width:36px;height:36px;border-radius:18px;background:var(--white);display:grid;place-items:center;flex:none}
+.btn-buy.light{background:var(--btn-light);color:var(--text-logo)}
+.btn-buy.light:hover{background:var(--btn-light-hover)}
+.btn-buy.light .arr{background:var(--bg-dark)}
+.btn-buy.round{width:52px;padding:8px;justify-content:center}
+
+/* nav tablet / mobile */
+.mnav{display:none;align-items:center;justify-content:space-between;gap:8px}
+.mnav__logo{display:flex;flex-direction:column;gap:0}
+.mnav__logo img{width:177px;height:53px}
+.mnav__logo span{font-size:14px;line-height:17px;color:var(--text-descriptor);padding-left:63px;margin-top:-14px}
+.mnav__act{display:flex;gap:8px;align-items:center}
+.iconbtn{width:54px;height:54px;border-radius:16px;background:var(--white);display:grid;place-items:center}
+@media (max-width:1023px){.nav{display:none}.mnav{display:flex}}
+@media (max-width:599px){.mnav__logo span{max-width:220px;padding-left:63px}}
+
+/* mobile menu */
+.menu{position:fixed;inset:0;z-index:50;background:var(--bg-page);padding:24px 16px 32px;display:none;flex-direction:column;gap:16px;overflow:auto}
+.menu.is-open{display:flex}
+.menu__head{display:flex;justify-content:space-between;align-items:center}
+.menu__panel{background:var(--white);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.menu__panel .search{background:var(--bg-page);height:48px}
+.menu__item{display:flex;justify-content:space-between;align-items:center;height:54px;padding:14px 24px;border-radius:16px;font-size:14px;line-height:20px}
+.menu__item.is-active{background:var(--btn-dark);color:var(--white)}
+.menu .btn-buy.full{width:100%;justify-content:space-between}
+
+/* cover desktop */
+.cover{background:var(--bg-cover);height:888px;position:relative;overflow:hidden}
+.cover__in{max-width:var(--wide);margin:0 auto;position:relative;height:100%}
+.cover__logo{position:absolute;left:0;top:83px;width:315px}
+.cover__logo img{width:293px}
+.cover__logo span{display:block;font-size:20px;line-height:22px;color:var(--text-descriptor);padding-left:107px;margin-top:-26px;max-width:315px}
+.cover__title{position:absolute;left:0;top:284px;width:460px;font-weight:500;font-size:69px;line-height:66px;color:var(--text-logo);text-transform:uppercase}
+.cv{position:absolute;left:0;top:0;width:1136px;height:888px;overflow:visible}
+.cv-orbit{fill:none;stroke:#2b2622;stroke-opacity:.32;stroke-width:1;stroke-dasharray:4 7;animation:cvflow 6s linear infinite}
+@keyframes cvflow{to{stroke-dashoffset:-110}}
+.cv-node{cursor:pointer;outline:none;transition:opacity .4s}
+.cv-glow{opacity:0;filter:blur(14px);transition:opacity .6s}
+.cv-node.on .cv-glow{opacity:.3}
+.cv-spin{transform-box:fill-box;transform-origin:center;animation:cvspin 36s linear infinite}
+@keyframes cvspin{to{transform:rotate(360deg)}}
+.cv-rip{fill:none;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.cv-node.on .cv-rip{animation:cvrip 2.4s cubic-bezier(.25,.6,.3,1) infinite}
+.cv-node.on .cv-rip:nth-of-type(3){animation-delay:.8s}.cv-node.on .cv-rip:nth-of-type(4){animation-delay:1.6s}
+@keyframes cvrip{0%{transform:scale(.9);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.cv-lab{fill:#2b2622;font-size:20px;font-weight:600;opacity:0;transition:opacity .5s}
+.cv-node.on .cv-lab{opacity:1}
+@media (prefers-reduced-motion:reduce){.cv *{animation:none!important}}
+.cover__ring{position:absolute;left:479px;top:149px;width:667px;height:667px;border-radius:50%;border:1px solid rgba(36,39,43,.35)}
+@media (max-width:1023px){.cover{display:none}}
+
+/* header card */
+.head{display:flex;flex-direction:column;gap:0}
+.head__visual{display:none;position:relative;background:var(--bg-cover);border-radius:24px 24px 0 0;overflow:hidden;height:509px}
+.head__visual h2{position:absolute;left:67px;top:58px;width:260px;font-weight:500;font-size:40px;line-height:38px;color:var(--text-logo);text-transform:uppercase}
+.head__visual i{position:absolute;left:310px;top:130px;width:341px;height:341px;border-radius:50%;border:1px solid rgba(36,39,43,.35)}
+.titlecard{background:var(--white);border-radius:24px;padding:28px 40px;display:flex;flex-direction:column;gap:12px}
+.tag{color:var(--text-caption)}
+.meta{display:flex;flex-direction:column;gap:8px;color:var(--text-second)}
+.meta__row{display:flex;gap:16px;align-items:center}
+.meta__row i{width:1px;height:20px;background:var(--line)}
+@media (max-width:1023px){
+  .head__visual{display:block}
+  .titlecard{border-radius:0 0 24px 24px;padding:28px}
+}
+@media (max-width:599px){
+  .head__visual{height:455px}
+  .head__visual h2{left:0;right:0;top:42px;width:auto;font-size:24px;line-height:24px;text-align:center;white-space:nowrap}
+  .head__visual i{left:39px;top:120px;width:280px;height:280px}
+  .titlecard{padding:24px}
+}
+
+/* sections */
+.sec{display:flex;flex-direction:column;gap:24px}
+.sec.wide{align-items:center;gap:32px}
+.sec.wide>.sec__head{width:min(var(--col),100%);display:flex;flex-direction:column;gap:24px}
+.sub{display:flex;flex-direction:column;gap:16px}
+.label{display:flex;gap:8px;align-items:center;color:var(--text-caption)}
+.label img{flex:none}
+@media (max-width:1023px){.sec.wide{align-items:stretch}.sec.wide>.sec__head{width:100%}}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;gap:14px}
+.list li::before{content:"";flex:0 0 8px;height:8px;margin:10px 1px 0;border:1.5px solid var(--text-accent);border-radius:50%}
+.list.half li{gap:14px}
+.list.half li::before{flex:0 0 26px;height:29px;margin:-1px -4px 0;border:0;border-radius:0;background:url(img/neuro/0f943f175fb4.webp) center 0/26px 28.5px no-repeat}
+
+/* знакомо */
+.znak{display:flex;flex-direction:column;gap:32px}
+.znak__card{display:flex;gap:32px;align-items:center}
+.znak__img{flex:0 0 194px;height:199px;border-radius:24px;background:var(--bg-cover) url(img/neuro/fb788b27a0fb.webp) center 20%/cover no-repeat}
+.znak__list{display:flex;flex-direction:column;gap:8px}
+.znak__text{display:flex;flex-direction:column;gap:16px}
+@media (max-width:599px){.znak__card{flex-direction:column;align-items:stretch}.znak__img{flex:none;width:194px}}
+
+/* toc */
+.toc{background:var(--white);border-radius:24px;padding:20px 40px;display:flex;flex-direction:column;gap:8px}
+.toc a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--text-sub);transition:color .2s}
+.toc li:last-child a{border-bottom:0}
+.toc a:hover{color:var(--text-accent)}
+@media (max-width:599px){.toc{padding:20px 24px}}
+
+/* media */
+.media{border-radius:24px;background:var(--bg-cover)}
+
+/* product cards */
+.cards{display:grid;gap:24px;width:100%}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--white);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s}
+.card:hover{box-shadow:0 22px 40px -26px rgba(43,40,38,.4)}
+.card__img{height:216px;background:var(--bg-cover) center/cover no-repeat;flex:none}
+.card__img{position:relative;overflow:hidden}.card__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card__img .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(60,40,30,.18);cursor:pointer;display:grid;place-items:center;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;z-index:1}
+.card__img .vbtn:hover{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 26px rgba(60,40,30,.25)}
+.card__img .vbtn:active{transform:translate(-50%,-50%) scale(.95)}
+.card__img .vbtn svg{width:20px;height:20px;margin-left:3px}
+.card__img .vbtn.on{opacity:0;pointer-events:none}
+.card__txt{padding:24px 28px 28px;display:flex;flex-direction:column;gap:16px}
+.card__meta{display:flex;gap:12px;align-items:center}
+.card__num{width:44px;height:44px;border-radius:50%;background:var(--bg-number);display:grid;place-items:center}
+.card__organ{padding:6px 14px;border:1px solid var(--line-tag);border-radius:17px;color:var(--text-caption-warm)}
+.card__name{font-weight:700;font-size:18px;line-height:27px}
+.card__desc p+p{margin-top:8px}
+@media (max-width:1023px){
+  .cards.c2,.cards.c3{grid-template-columns:1fr;gap:16px}
+  .card{display:grid;grid-template-columns:260px minmax(0,1fr)}
+  .card__img{height:100%;min-height:216px}
+}
+@media (max-width:599px){.card{display:flex}.card__img{height:216px;min-height:0}}
+
+/* plaque */
+.plaque{background:var(--white);border-radius:24px;padding:32px 40px;color:var(--text-sub)}
+.plaque b{font-weight:700}
+.list b{font-weight:700}
+@media (max-width:599px){.plaque{padding:24px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--white);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.stat b{color:var(--text-sub)}
+.stat span{color:var(--text-caption-warm)}
+@media (max-width:599px){.stats{grid-template-columns:1fr}}
+
+/* buy */
+.buy{background:var(--white);border-radius:24px;padding:16px 13px;display:flex;flex-direction:column;gap:12px;position:relative}
+.buy__title{padding:0 24px}
+.buy__complex{background:var(--bg-beige);border-radius:24px;padding:24px;display:flex;gap:24px;align-items:center}
+.packs{display:flex;flex:none}
+.packs img{width:80px;height:80px;border-radius:50%;border:2px solid var(--bg-beige)}
+.packs img+img{margin-left:-18px}
+.buy__txt{flex:1;display:flex;flex-direction:column;gap:6px}
+.buy__txt p{color:var(--text-desc)}
+.buy__more{display:flex;flex-direction:column;gap:16px;padding:8px 0 0}
+.buy__more>p{padding:0 24px}
+.strip{display:flex;align-items:center;gap:8px;padding:20px 0}
+.strip__win{flex:1;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 12px}
+.strip__win::-webkit-scrollbar{display:none}
+/* все аптеки сразу, без ленты; Яндекс Маркет последним */
+.strip--all .strip__track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;padding:0 12px;max-width:720px}.strip--all .store{justify-content:center}
+@media (max-width:599px){.strip--all .strip__track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip__track{display:flex;gap:12px;width:max-content}
+.store{height:50px;padding:12px 16px 12px 20px;border-radius:24px;background:var(--bg-beige);display:flex;align-items:center;scroll-snap-align:start;transition:background .2s}
+.store:hover{background:var(--btn-light-hover)}
+.store img{height:24px;width:auto}
+.strip__arr{width:44px;height:44px;border-radius:50%;background:var(--strip-arrow);color:var(--white);display:grid;place-items:center;flex:none}
+.strip__hint{display:none;color:var(--text-caption);padding:0 24px}
+.dd{position:absolute;z-index:5;width:280px;background:var(--white);border-radius:20px;padding:8px;box-shadow:var(--shadow-menu);display:none;flex-direction:column;gap:2px}
+.dd.is-open{display:flex}
+.dd .search{height:48px;background:var(--bg-page);border-radius:12px;padding:12px 14px;gap:10px}
+.dd a{display:flex;justify-content:space-between;align-items:center;height:48px;padding:12px;border-radius:12px;color:var(--text-main)}
+.dd a span{color:var(--text-accent)}
+.dd a:hover{background:var(--bg-beige)}
+@media (max-width:1023px){
+  .buy__complex{flex-wrap:wrap}
+  .buy__complex .btn-buy{width:100%;justify-content:space-between}
+}
+@media (max-width:599px){
+  .buy{padding:16px 12px}
+  .buy__complex{flex-direction:column;align-items:flex-start;gap:16px}
+  .strip__arr{display:none}
+  .strip__hint{display:block}
+}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:24px}
+.q{border-bottom:1px solid var(--line-faq);padding:24px 0}
+.q:first-child{padding-top:0}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q__btn{display:flex;gap:16px;width:100%;text-align:left;align-items:flex-start}
+.q__btn span{flex:1;color:var(--text-body)}
+.q__btn i{font-style:normal;font-weight:700;font-size:22px;line-height:28px;color:var(--text-accent);width:14px;text-align:center}
+.q__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q__a>div{overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.q.is-open .q__a{grid-template-rows:1fr}
+.q.is-open .q__a>div{padding-top:12px}
+
+/* compare table */
+.ctable{background:var(--white);border-radius:24px;padding:16px 40px}
+.crow{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.crow.head b{color:var(--text-main)}
+.crow b{font-weight:700;color:var(--text-sub)}
+.crow small{display:none;font-size:14px;line-height:20px;color:var(--text-caption);margin-bottom:4px}
+@media (max-width:1023px){
+  .ctable{padding:16px 32px}
+  .crow.head{display:none}
+  .crow{grid-template-columns:1fr;gap:8px}
+  .crow small{display:block}
+}
+@media (max-width:599px){.ctable{padding:8px 24px}}
+
+/* illustration: путь сигнала */
+.ill{position:relative;width:100%}
+.ill__stage{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:24px;background:var(--bg-cover);overflow:hidden}
+.ill__stage svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.ill__cell{position:absolute}
+.ill__cell img{width:100%;height:100%}
+.ill__glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,246,228,.95) 0%,rgba(255,214,160,.45) 38%,rgba(255,214,160,0) 70%)}
+.ill__ball{position:absolute;width:56px;height:56px}
+.ill__ball svg{display:block}
+.ill__label{position:absolute;margin:0}
+.ill__pt{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none}
+.ill .burst{fill:none;stroke-width:1.5}
+
+/* footer */
+.foot{padding:24px 84px 32px}
+.foot__in{max-width:1351px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.foot__grid{display:grid;grid-template-columns:520px minmax(0,1fr);gap:16px}
+.fbuy{position:relative;background:var(--bg-dark);border-radius:24px;padding:32px;min-height:315px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.fbuy__logo img{width:203px}
+.fbuy__logo span{display:block;color:var(--white);font-size:14px;line-height:15px;width:145px;margin:-12px 0 0 73px}
+.fbuy__nav{display:flex;flex-direction:column;align-items:flex-start;gap:24px;position:relative;z-index:1}
+.fbuy__nav nav{display:flex;gap:24px;color:var(--white);font-weight:500}
+.fbuy__ball{position:absolute;border-radius:50%;box-shadow:0 5px 12px rgba(107,84,69,.18)}
+.fbuy__ball.b1{width:240px;height:240px;left:330px;top:125px}
+.fbuy__ball.b2{width:150px;height:150px;left:260px;top:205px}
+.fbuy__ball.b3{width:96px;height:96px;left:410px;top:40px}
+@media (max-width:1023px){.fbuy__ball.b1{left:auto;right:-10px;top:130px}.fbuy__ball.b2{left:auto;right:180px;top:190px}.fbuy__ball.b3{left:auto;right:44px;top:36px}}
+@media (max-width:599px){.fbuy__ball.b1{width:150px;height:150px;right:-20px;top:auto;bottom:-40px}.fbuy__ball.b2{width:100px;height:100px;right:110px;top:auto;bottom:-30px}.fbuy__ball.b3{width:64px;height:64px;right:20px;top:auto;bottom:118px}}
+.contacts{display:flex;flex-direction:column;gap:16px}
+.consult{background:var(--bg-cover);border-radius:24px;padding:28px 32px;display:flex;justify-content:space-between;gap:20px}
+.consult small{display:block;font-size:14px;line-height:20px;color:var(--text-descriptor);margin-bottom:4px}
+.consult b{color:var(--text-logo)}
+.consult__mail{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.consult__mail a{font-weight:700;color:var(--text-logo)}
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.city{background:var(--white);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.city small{font-size:14px;line-height:20px;color:var(--text-caption)}
+.city b{font-size:18px;line-height:27px;font-weight:700}
+.city p{font-size:14px;line-height:20px;color:var(--text-body)}
+.foot__low{padding:0 8px;color:var(--text-caption)}
+@media (max-width:1023px){
+  .foot{padding:24px 32px 32px}
+  .foot__grid{grid-template-columns:1fr}
+  .fbuy{min-height:300px}
+}
+@media (max-width:599px){
+  .foot{padding:16px 16px 24px}
+  .foot__grid,.contacts,.cities{gap:12px}
+  .fbuy{padding:24px;min-height:420px;justify-content:flex-start;gap:24px}
+  .consult{flex-direction:column;padding:24px}
+  .consult b{font-size:32px;line-height:38px}
+  .consult__mail{align-items:flex-start}
+  .cities{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Ключи к рецепторам */
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.key{position:relative;background:var(--white) var(--pat) 0 0/cover no-repeat;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.key__circ{width:112px;height:112px;border-radius:50%;object-fit:cover}
+.key__txt{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.key__txt p{color:var(--text-body)}
+.key__txt b{font-weight:700;color:var(--pc)}
+.key__more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:8px 14px 8px 16px;border-radius:18px;background:var(--btn-light);color:var(--text-body);font-weight:700;transition:background .2s}
+.key__more:hover{background:var(--btn-light-hover)}
+.key__rev{color:var(--pc);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1023px){.key{background-image:none}.key__circ{width:80px;height:80px}.key__txt{gap:12px}}
+@media (max-width:599px){.keys{grid-template-columns:1fr}.key{flex-direction:row;align-items:center;padding:16px}.key__circ{flex:none}}
+
+/* анимированная обложка на планшете и мобильном */
+.head__visual .cv-s{position:absolute;right:0;top:0;width:auto;height:100%;left:auto}
+.cv-s .cv-lab{font-size:30px}
+@media (max-width:599px){.head__visual .cv-s{top:64px;height:calc(100% - 64px);right:50%;transform:translateX(50%)}.cv-s .cv-lab{font-size:34px}}
+
+/* фон обложки */
+.cover,.head__visual{background:var(--bg-cover) url(img/neuro/f48e1a6e4b5d.webp) center/cover no-repeat}
+
+/* обложка: девушка и мячи — мячи парят на своих местах */
+.nc{position:absolute;display:block;overflow:hidden}
+.nc-d{left:50%;top:0;width:1519px;height:888px;margin-left:-759.5px}
+.cover__in{pointer-events:none}
+.nc-t,.nc-m{display:none;left:0;top:0;width:100%;height:100%}
+@media (max-width:1023px){.nc-t{display:block}}
+@media (max-width:599px){.nc-t{display:none}.nc-m{display:block}}
+.head__visual h2{z-index:2}
+.nc .ball{cursor:pointer;outline:none}
+.nc .link{fill:none;stroke:#2b2622;stroke-opacity:.32;stroke-width:1;stroke-dasharray:4 7;vector-effect:non-scaling-stroke}
+.nc .ring{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.nc .lab{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:20px;fill:#2b2622;pointer-events:none}
+.nc-t .lab,.nc-m .lab{font-size:14px}
+
+/* вторая обложка: студийный фон фото, тянется за край кадра */
+.cover--alt,.head__visual--alt{background:linear-gradient(#b8bcbf,#a5a8ab)}
+.cover--alt{background-repeat:no-repeat;background-size:3794.7px 888px;background-position:calc(50% + 127.85px) 0}
+.cover--alt .nc-d .woman{visibility:hidden}
+.head__visual--alt{background:#b8bcbf}
+@media (max-width:599px){.head__visual--alt{height:355px}.head__visual--alt h2{top:37px}}
+.cover--alt .cover__title{top:256px}
+
+/* ——— страница препарата ——— */
+.top{padding:0}
+@media (max-width:1023px){.top{padding:24px 32px 0}}
+@media (max-width:599px){.top{padding:16px 16px 0}}
+.body{padding-top:60px}
+@media (max-width:1023px){.body{padding-top:32px}}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:8px 14px 8px 16px;border-radius:18px;background:var(--btn-light);color:var(--text-body);font-weight:700;white-space:nowrap;transition:background .2s}
+.more:hover{background:var(--btn-light-hover)}
+.more.lg{height:52px;padding:16px 22px 16px 24px;border-radius:24px}
+
+.prod{background:var(--white);border-radius:24px;padding:40px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}
+.prod__img img{width:400px;height:400px;border-radius:50%;box-shadow:0 5px 12px rgba(107,84,69,.18)}
+.prod__info{display:flex;flex-direction:column;gap:24px}
+.prod__title{display:flex;flex-direction:column;gap:8px}
+.prod__logo{align-self:flex-start;margin-bottom:8px;display:flex;flex-direction:column}
+.prod__logo span{max-width:220px;padding-left:63px}
+.prod__title .t-h3{color:var(--text-sub)}
+.specs{margin:0}
+.specs__row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.specs__row:last-child{border-bottom:0}
+.specs dt{color:var(--text-caption)} .specs dd{margin:0}
+.prod__note{color:var(--text-caption)}
+.rebrand{background:var(--bg-beige);border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.prod__btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media (max-width:1023px){
+  .prod{grid-template-columns:200px minmax(0,1fr);padding:32px;gap:32px}
+  .prod__img img{width:200px;height:200px}
+}
+@media (max-width:599px){
+  .prod{grid-template-columns:1fr;padding:24px;gap:24px}
+  .prod__logo{margin-bottom:0}
+  .prod__img{display:flex;justify-content:center}
+  .prod__img img{width:220px;height:220px}
+  .specs__row{grid-template-columns:1fr;gap:2px}
+  .prod__btns>*{flex:1 1 auto;justify-content:space-between}
+}
+
+.buy .packs img{border-width:3px;border-color:var(--white)}
+.buy--dose{padding:16px}
+.buy--dose .buy__txt p+p{margin-top:0}
+.buy--dose .buy__more>p{padding:0}
+.buy--dose .strip--all .strip__track{padding:0}
+.strip--row .strip__track{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;width:100%}
+.buy__more{gap:16px;padding:4px 0 0}
+.buy__more .strip{padding:0 0 20px}
+.buy--dose .buy__more .strip{padding:0}
+@media (max-width:1023px){.strip--row .strip__track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.strip--row .strip__track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pnav{display:flex;flex-wrap:wrap;gap:8px}
+.pnav>.more{flex:none}
+@media (max-width:1023px){.pnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}.pnav::-webkit-scrollbar{display:none}}
+@media (max-width:599px){.pnav{margin:0 -16px;padding:0 16px}}
+
+.ctab{width:100%;background:var(--white);border-radius:24px;padding:24px 24px 32px;display:flex;flex-direction:column;gap:24px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .pill{flex:none;white-space:nowrap}
+.tgrid{display:grid;grid-auto-flow:column;column-gap:32px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-template-rows:repeat(var(--r,5),auto)}
+.tgrid[hidden]{display:none}
+.trow{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--text-body)}
+.trow.nob{border-bottom:0}
+.trow b{font-weight:700;color:var(--text-main);white-space:nowrap}
+@media (max-width:599px){.ctab{padding:16px 16px 24px}}
+
+.info{gap:24px}
+.icard{background:var(--white);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.icard .t-stat{color:var(--text-main)}
+.stories{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%}
+@media (max-width:599px){.stories{flex-direction:column;align-items:flex-start}}
+
+.doc{background:var(--white);border-radius:24px;padding:24px;display:flex;gap:24px;align-items:flex-start}
+.doc__ph{width:160px;height:160px;border-radius:50%;object-fit:cover;flex:none;background:var(--bg-beige)}
+.doc__txt{display:flex;flex-direction:column;gap:16px}
+.doc__who{display:flex;flex-direction:column;gap:6px}
+.doc__who b{font-weight:700}
+.doc__who span{color:var(--text-caption)}
+@media (max-width:599px){.doc{flex-direction:column}.doc__ph{width:120px;height:120px}}
+
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:12px;height:12px;fill:var(--line)}
+.stars svg.on{fill:#f26a2a}
+.stars.lg{gap:4px}.stars.lg svg{width:20px;height:20px}
+.rev .stars{gap:3px}.rev .stars svg{width:16px;height:16px}
+.rating{background:var(--white);border-radius:24px;padding:24px;display:flex;gap:32px;align-items:center}
+.rating__score{display:flex;flex-direction:column;gap:8px}
+.rating__score .t-cap{color:var(--text-caption-warm)}
+.rating__bars{flex:1;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;align-items:center;gap:12px}
+.bar i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar u{display:block;height:100%;min-width:8px;border-radius:4px;background:#f26a2a}
+.bar:nth-child(n+3) u{display:none}
+.bar .t-cap{width:32px;text-align:right;color:var(--text-caption)}
+@media (max-width:1023px){.rating{flex-wrap:wrap}.rating__bars{flex:1 1 60%}}
+@media (max-width:599px){.rating{flex-direction:column;align-items:stretch;gap:24px}.rating .more{align-self:flex-start}}
+.revs{display:flex;flex-direction:column;gap:16px}
+.rev{background:var(--white);border-radius:24px;padding:24px;display:flex;gap:24px;align-items:flex-start}
+.ava{flex:none;width:48px;height:48px;border-radius:50%;background:var(--bg-beige);position:relative;overflow:hidden}
+.ava::before{content:"";position:absolute;left:15px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--text-caption)}
+.ava::after{content:"";position:absolute;left:7px;top:31px;width:34px;height:28px;border-radius:50%;background:var(--text-caption)}
+.rev__meta{flex:0 0 160px;display:flex;flex-direction:column;gap:6px}
+.rev__meta b{font-weight:700}
+.rev__meta .t-cap{color:var(--text-caption)}
+.rev__meta img{height:18px;width:auto;margin-top:10px;align-self:flex-start}
+.rev>p{flex:1}
+@media (max-width:599px){.rev{flex-wrap:wrap;gap:16px}.rev__meta{flex:1 1 auto}.rev>p{flex:1 1 100%}}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:599px){.docs{grid-template-columns:1fr}}
+.qs .q__btn{cursor:default}
+.qs .q.has-a .q__btn{cursor:pointer}
+
+.cx{background:var(--white);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.cx__balls{display:flex}
+.cx__balls img{width:64px;height:64px;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(107,84,69,.18))}
+.cx__balls img+img{margin-left:-14px}
+.cx__txt{flex:1;display:flex;flex-direction:column;gap:6px}
+.cx__txt p{color:var(--text-desc)}
+@media (max-width:1023px){.cards.c3{grid-template-columns:1fr}}
+@media (min-width:600px) and (max-width:1023px){.cards.c3.info{grid-template-columns:1fr 1fr}.cards.c3.info .icard:last-child{grid-column:span 2}}
+.video{width:100%;aspect-ratio:1136/640;background:var(--bg-beige)}
+
+/* интервал между разделами страницы препарата */
+.body{gap:96px}
+.pnav{margin-top:-48px}
+@media (max-width:1023px){.body{gap:80px}.pnav{margin-top:-40px}}
+@media (max-width:599px){.body{gap:64px}.pnav{margin-top:-32px}}
+
+/* ——— страница отзывов ——— */
+.mnav .btn-buy.round,.menu .btn-buy.round{width:54px;height:54px;padding:9px}
+.hgroup{display:flex;flex-direction:column;gap:24px}
+.rhero{background:var(--white);border-radius:24px;padding:40px;display:flex;gap:56px;align-items:center}
+.rhero__packs{position:relative;flex:none;width:452px;height:220px}
+.rhero__packs .circ{position:absolute;width:104px;height:104px}
+.rhero__packs .circ:nth-child(1){left:0;top:0}.rhero__packs .circ:nth-child(2){left:116px;top:0}.rhero__packs .circ:nth-child(3){left:232px;top:0}.rhero__packs .circ:nth-child(4){left:348px;top:0}
+.rhero__packs .circ:nth-child(5){left:58px;top:116px}.rhero__packs .circ:nth-child(6){left:174px;top:116px}.rhero__packs .circ:nth-child(7){left:290px;top:116px}
+.rhero__txt{display:flex;flex-direction:column;gap:24px}
+.circ{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--c);flex:none}
+.circ img{width:50%;height:75%;object-fit:cover}
+.rating>.more{flex:none}
+.rating__bars u{transition:width .8s var(--ease)}
+
+.sec.wide>.sec__head p{margin-top:0}
+.chips{width:100%;background:var(--white);border-radius:24px;padding:32px 40px;display:flex;flex-direction:column;gap:16px}
+.chips__row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:52px;padding:14px 24px;gap:4px;background:var(--white)}
+.chip:has(.bl){padding:14px 24px 14px 14px}
+.chip .bl{width:24px;height:24px;border-radius:50%;margin-right:4px}
+.chip .ring{width:30px;height:30px;margin:-3px 1px -3px -3px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--c);display:grid;place-items:center;flex:none}
+.chip .ring .bl{margin:0}
+.chip.is-active{background:var(--menu-active);color:var(--white)}
+.revs{width:min(var(--col),100%)}
+.rev__meta img[class^=lg-]{width:62px;height:auto;margin-top:8px}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pager .pill{min-width:52px;justify-content:center;padding:14px 20px}
+.pager .pill[disabled]{cursor:default;background:none}
+.pager .pill:not(.is-active):not([disabled]):hover{background:var(--bg-beige)}
+
+.showmore{display:none}
+.cards.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%}
+.cx__pack .circ{box-shadow:0 4px 8px rgba(107,84,69,.18)}
+.cx__balls,.cx__pack{height:96px;display:flex;align-items:center}
+
+.consult{background:var(--white);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:24px}
+.consult__head{display:flex;flex-direction:column;gap:8px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field{height:52px;border:0;border-radius:12px;background:var(--bg-page);padding:14px 16px;font:inherit;color:var(--text-main);outline:0;transition:box-shadow .2s}
+.field::placeholder{color:var(--text-placeholder)}
+.field:focus{box-shadow:inset 0 0 0 1px var(--menu-active)}
+.consult__foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.agree{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--text-body)}
+.agree input{position:absolute;opacity:0;pointer-events:none}
+.agree i{flex:none;width:20px;height:20px;border-radius:6px;border:1px solid var(--text-sub);background:var(--white);display:grid;place-items:center}
+.agree input:checked+i{background:var(--btn-dark);border-color:var(--btn-dark)}
+.agree input:checked+i::after{content:"";width:10px;height:6px;border:2px solid var(--white);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.agree input:focus-visible+i{box-shadow:0 0 0 3px var(--btn-light-hover)}
+.agree a{text-decoration:underline;text-underline-offset:3px}
+.consult__btns{display:flex;gap:12px}
+
+@media (max-width:1023px){
+  .rhero{flex-direction:column;align-items:stretch;gap:32px;padding:32px}
+  .rhero__packs{align-self:center}
+  .chips{padding:28px}
+  .cards.c4{grid-template-columns:1fr 1fr;gap:16px}
+  .consult{padding:32px}
+  .sec.wide>.btn-buy{align-self:center}
+  .fields{grid-template-columns:1fr 1fr}
+  .consult__foot{flex-wrap:nowrap}.agree{flex:1}
+}
+@media (max-width:599px){
+  .rhero{padding:24px;gap:24px}
+  .rhero__packs{width:280px;height:136px}
+  .rhero__packs .circ{width:64px;height:64px}
+  .rhero__packs .circ:nth-child(1){left:0}.rhero__packs .circ:nth-child(2){left:72px}.rhero__packs .circ:nth-child(3){left:144px}.rhero__packs .circ:nth-child(4){left:216px}
+  .rhero__packs .circ:nth-child(n+5){top:72px}.rhero__packs .circ:nth-child(5){left:36px}.rhero__packs .circ:nth-child(6){left:108px}.rhero__packs .circ:nth-child(7){left:180px}
+  .rhero__txt{gap:16px}
+  .chips{padding:24px 0;gap:16px}
+  .chips>h3{padding:0 24px}
+  .chips__row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 24px;justify-content:start}
+  .chips__row::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;flex:none}
+  .pager{display:none}
+  .showmore{display:inline-flex;align-self:stretch;justify-content:center}
+  .revs .rev.is-more{display:none}
+  .cards.c4{grid-template-columns:1fr}
+  .consult{padding:24px}
+  .fields{grid-template-columns:1fr}
+  .consult__foot{flex-direction:column;align-items:stretch}
+  .consult__btns{flex-direction:column}
+  .consult__btns>*{justify-content:space-between}
+  .sec.wide>.btn-buy{align-self:stretch;justify-content:space-between}
+}
+
+/* ——— главная ——— */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.body.home{padding-top:0;gap:96px}
+.body>.hcov{width:100%;position:relative;overflow:hidden}
+.hcov__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hcov__in{position:relative;width:min(var(--wide),100%);margin:0 auto;height:888px}
+.hcov__txt{position:absolute;left:0;top:83px;width:440px;display:flex;flex-direction:column;align-items:flex-start}
+.hcov__logo{display:flex;flex-direction:column;margin-bottom:65px}
+.hcov__logo img{width:292px;height:87px}
+.hcov__logo span{font-size:20px;line-height:22px;color:var(--text-descriptor);padding-left:104px;margin-top:-22px;max-width:320px}
+.hcov__p{display:flex;flex-direction:column;gap:24px;margin-bottom:24px}
+.orbit{position:absolute;left:480px;top:149px;width:667px;aspect-ratio:1;border:1px solid rgba(43,38,34,.35);border-radius:50%}
+.ob{position:absolute;width:var(--d);aspect-ratio:1;border-radius:50%;translate:-50% -50%;box-shadow:0 5px 12px rgba(107,84,69,.18);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ob{animation:none}}
+
+.sec.wide>.sec__head{width:min(var(--col),100%);align-self:center}
+.sec__head{display:flex;flex-direction:column;gap:24px}
+.cards.c3.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
+.gfx{position:relative;height:120px;margin-bottom:8px}
+.gfx svg{position:absolute;left:-10px;top:-10px;overflow:visible}
+.hb{position:absolute;border-radius:50%;box-shadow:0 5px 12px rgba(107,84,69,.18)}
+.video{position:relative;width:100%;aspect-ratio:1136/640;border-radius:24px;overflow:hidden;background:var(--bg-cover,#f4e7dd)}
+.video img{width:100%;height:100%;object-fit:cover}
+.vcap{position:absolute;left:32px;bottom:32px;display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:16px;background:var(--white)}
+.vcap b{color:var(--text-sub)}
+.vcap span{color:var(--text-caption)}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--white);color:var(--btn-dark);display:grid;place-items:center;box-shadow:0 8px 24px rgba(107,84,69,.22);transition:transform .25s var(--ease),box-shadow .25s}
+.play svg{margin-left:6px}
+.play:hover{transform:scale(1.06);box-shadow:0 12px 32px rgba(107,84,69,.28)}
+
+.chips{padding:24px}
+.chip.sys{padding:10px 24px 10px 10px;gap:4px}
+.sico-w{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none}
+.sico{color:var(--text-main);display:block}
+.chip.sys.is-active .sico-w{background:var(--white)}
+.chip.sys.is-active .sico{width:24px;height:24px}
+.chip.sys:not(.is-active):hover{background:var(--bg-beige)}
+.cards.c4.catalog .cx.is-hidden,.cards.c4.catalog .cx.is-more{display:none}
+.cat-more{display:none}
+.q.has-a .q__btn{cursor:pointer}
+.sec>.more{align-self:flex-start}
+.q__a p{color:var(--text-body)}
+.list b{color:var(--text-main)}
+
+@media (max-width:1023px){
+  .body.home{padding-top:0;gap:80px}
+  .body>.hcov{width:100%;margin:16px 0 0;border-radius:24px}
+  .hcov__in{height:auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:40px;width:100%}
+  .hcov__txt{position:static;width:auto;max-width:520px}
+  .hcov__logo{display:none}
+  .orbit{position:relative;left:auto;top:auto;width:min(520px,100%);align-self:center}
+  .cards.c3.feat{grid-template-columns:1fr 1fr;gap:16px}
+  .vcap{left:24px;bottom:24px}
+  .chips{padding:24px}
+}
+@media (max-width:599px){
+  .body.home{gap:64px}
+  .hcov__in{padding:24px 24px 32px;gap:32px}
+  .hcov__logo{margin-bottom:32px}
+  .hcov__logo img{width:220px;height:66px}
+  .hcov__logo span{font-size:16px;line-height:18px;padding-left:78px;margin-top:-16px;max-width:240px}
+  .hcov__txt .btn-buy{align-self:stretch;width:auto;justify-content:space-between}
+  .orbit{width:min(310px,100%)}
+  .ob{width:max(var(--d),64px)}
+  .cards.c3.feat{grid-template-columns:1fr}
+  .video{overflow:visible;aspect-ratio:auto;background:none;display:flex;flex-direction:column;gap:12px}
+  .video img{aspect-ratio:1136/640;border-radius:24px;height:auto}
+  .vcap{position:static;padding:0;background:none;border-radius:0}
+  .play{width:64px;height:64px;margin:0;left:calc(50% - 32px);top:calc((100vw - 32px)*640/1136/2 - 32px)}
+  .play svg{width:20px;height:22px;margin-left:4px}
+  .chips{padding:24px 0}
+  .cat-more{display:inline-flex;align-self:stretch;justify-content:center}
+}
+</style></head><body>
+<div class="page">
+<div class="content">
+<header class="nav"><div class="nav__in">
+  <a class="pill is-active" href="#">Каталог</a><a class="pill" href="#">Статьи</a><a class="pill" href="#">О бренде</a>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" stroke="#8A949C" stroke-width="1.6"/><path d="M12.2 12.2 16 16" stroke="#8A949C" stroke-width="1.6" stroke-linecap="round"/></svg><input placeholder="Поиск по статьям" aria-label="Поиск по статьям"></label>
+  <a class="btn-buy" href="#buy"><span>Купить комплекс</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+</div></header>
+<div class="top"><div class="mnav">
+  <a class="mnav__logo" href="#"><img src="img/neuro/c5a3cbf4606e.webp" alt="Цитамины"><span>импульс для работы органов и тканей</span></a>
+  <div class="mnav__act"><button class="iconbtn" data-menu aria-label="Меню"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="#24272B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <a class="btn-buy round" href="#buy" aria-label="Купить комплекс"><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a></div>
+</div></div>
+
+<main class="body home">
+
+<section class="hcov">
+  <img class="hcov__bg" src="img/home/cover-bg-s.webp" srcset="img/home/cover-bg-s.webp 1519w, img/home/cover-bg.webp 3038w" sizes="100vw" alt="">
+  <div class="hcov__in">
+    <div class="hcov__txt">
+      <h1 class="vh">Цитамины</h1>
+      <a class="hcov__logo" href="#"><img src="img/neuro/c5a3cbf4606e.webp" alt="Цитамины"><span>импульс для работы органов и тканей</span></a>
+      <div class="hcov__p">
+        <p class="t-bodyl">Комплексы пептидов, полипептидов, аминокислот, витаминов и микроэлементов.</p>
+        <p class="t-bodyl">Помогают восстановить нормальное функционирование в различных тканях и органах, действуя на клеточном уровне.</p>
+      </div>
+      <a class="btn-buy" href="#"><span>Купить комплекс</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+    </div>
+    <div class="orbit" aria-hidden="true"><img class="ob" src="img/home/ball-sup.webp" alt="" style="left:11.5%;top:19.2%;--d:14.4%;animation-delay:-0.0s"><img class="ob" src="img/home/ball-vaz.webp" alt="" style="left:84.0%;top:15.9%;--d:14.4%;animation-delay:-2.1s"><img class="ob" src="img/home/ball-ova.webp" alt="" style="left:21.3%;top:91.0%;--d:12.9%;animation-delay:-4.2s"></div>
+  </div>
+</section>
+
+<section class="sec wide">
+  <div class="sec__head"><div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>о Цитаминах</span></div><h2 class="t-h2 two">Как работают <span>цитамины</span></h2>
+    <ul class="list t-bodyl"><li><span>Теория биорегуляции изучает механизмы самовосстановления и поддержания биохимического равновесия, в основе которых лежит пептидный фон организма.</span></li><li><span>Биорегуляторные пептиды — это короткие белковые цепочки из аминокислот, которые регулируют метаболизм клеток, в том числе запускают процессы роста, дифференциации и восстановления.</span></li><li><span>Пептидная терапия направлена на стимуляцию биорегуляции организма при помощи обеспечения органов и тканей пептидами.</span></li></ul></div>
+  <div class="cards c3 feat"><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"></svg><img class="hb" src="img/home/ball-sup.webp" alt="" style="width:72px;height:72px;left:0px;top:24px"><img class="hb" src="img/home/ball-vaz.webp" alt="" style="width:72px;height:72px;left:56px;top:24px"><img class="hb" src="img/home/ball-ova.webp" alt="" style="width:72px;height:72px;left:112px;top:24px"></div><div class="cx__txt"><h3 class="t-h3">Цитамины</h3><p class="t-body">Комплексы, включающие в себя полипептиды, белки, витамины, минеральные вещества, полученные по оригинальной технологии производства из натурального ферментно-эндокринного сырья.</p></div></article><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"><line x1="0" y1="60" x2="150" y2="60" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/><circle cx="206.0" cy="60.0" r="55.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/></svg><img class="hb" src="img/home/ball-vaz.webp" alt="" style="width:64px;height:64px;left:120px;top:28px"></div><div class="cx__txt"><h3 class="t-h3">Как работают?</h3><p class="t-body">Белковый коктейль из цитамина переносится в клетку-цель, где она потребляет всё, что ей необходимо.</p></div></article><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"><circle cx="60.0" cy="60.0" r="59.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none"/><circle cx="60.0" cy="60.0" r="47.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/></svg><img class="hb" src="img/home/ball-kor.webp" alt="" style="width:64px;height:64px;left:28px;top:28px"></div><div class="cx__txt"><h3 class="t-h3">Результат</h3><p class="t-body">Клетка восстанавливает свои функции, орган начинает работать лучше.</p></div></article><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"><circle cx="60.0" cy="60.0" r="59.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/></svg><img class="hb" src="img/home/ball-hon.webp" alt="" style="width:64px;height:64px;left:28px;top:28px"><img class="hb" src="img/home/ball-hon.webp" alt="" style="width:48px;height:48px;left:88px;top:-6px"></div><div class="cx__txt"><h3 class="t-h3">Восстановление</h3><p class="t-body">Для существования клеткам необходим синтез белка. Со временем количество естественно вырабатываемых пептидов, стимулирующих синтез белка, сокращается. Цитамины помогают клеткам обновляться самостоятельно. Они активируют процесс синтеза белка, за счёт чего у клетки появляется новый строительный материал.</p></div></article><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"><line x1="24" y1="76" x2="100" y2="36" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/><line x1="100" y1="36" x2="176" y2="76" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/><line x1="176" y1="76" x2="252" y2="36" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/></svg><img class="hb" src="img/home/ball-kor.webp" alt="" style="width:48px;height:48px;left:0px;top:52px"><img class="hb" src="img/home/ball-cer.webp" alt="" style="width:48px;height:48px;left:76px;top:12px"><img class="hb" src="img/home/ball-gep.webp" alt="" style="width:48px;height:48px;left:152px;top:52px"><img class="hb" src="img/home/ball-tim.webp" alt="" style="width:48px;height:48px;left:228px;top:12px"></div><div class="cx__txt"><h3 class="t-h3">Комплексная терапия</h3><p class="t-body">Действие цитаминов проявляется на всех этапах метаболизма клеток — от транспортировки питательных веществ через клеточную мембрану до выведения из клетки продуктов обмена. Это позволяет использовать цитамины в комплексной терапии.</p></div></article><article class="cx"><div class="gfx"><svg viewBox="-10 -10 300 140" width="300" height="140" aria-hidden="true"><circle cx="60.0" cy="60.0" r="59.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none" stroke-dasharray="4 6"/><circle cx="60.0" cy="60.0" r="47.5" stroke="rgba(43,38,34,.35)" stroke-width="1" fill="none"/></svg><img class="hb" src="img/home/ball-tim.webp" alt="" style="width:56px;height:56px;left:32px;top:32px"></div><div class="cx__txt"><h3 class="t-h3">Профилактика</h3><p class="t-body">Благодаря оптимизации клеточного метаболизма приём цитаминов повышает устойчивость организма к болезнетворным агентам любого происхождения. Применение цитаминов способствует нормализации функций органов и систем организма, оптимизации защитных механизмов, что помогает предупредить возникновение заболеваний.</p></div></article></div>
+  <div class="video"><img src="img/home/video-poster.webp" alt="Как работают цитамины — видео" loading="lazy"><div class="vcap"><b class="t-h3">Как работают Цитамины</b><span class="t-cap">Видео о механизме действия пептидов</span></div><button class="play" type="button" aria-label="Смотреть видео"><svg viewBox="0 0 28 32" width="28" height="32" aria-hidden="true"><path d="M2 2.5v27l24-13.5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button></div>
+</section>
+
+<section class="sec wide" id="primenenie">
+  <div class="sec__head"><div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>применение</span></div><h2 class="t-h2">Применение</h2></div>
+  <div class="chips"><div class="chips__row" role="group" aria-label="Системы организма"><button class="pill chip is-active" type="button" aria-pressed="true" data-f="*"><span>Все Цитамины</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="kor vaz"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M12.667 10.333C9.667 8.666 7.667 11 7.667 14.333C7.667 20 13 25 18 27.333C19.334 28 21 25.666 22.334 23.333C25 18.666 25.334 13.666 22.334 11.666C21 10.666 19.667 11 18.667 11.666"/><path d="M12.667 11.667V8C12.667 6 13.667 4.667 15.667 4.667C17.667 4.667 18.667 6 18.667 8V9M15 10.333V8C15 7.333 15.334 7 15.667 7C16.334 7 16.334 7.667 16.334 8.333V10"/><path d="M14.334 14C14 10.333 17.667 8 22.667 8.333L23.334 10.667C19.667 10.333 17 12 17.334 14.667"/><path d="M9.334 10V7.667H11.667V9.667M14.334 15.667C15.667 18 16.334 21.333 18.667 24.333M15.667 18.667L12.667 19.667"/></g><circle cx="20.333" cy="15.667" r="1.33" fill="#e51e47"/></svg></span><span>Сердечно-сосудистая система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="pro tes"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M8 4.667C8 7.667 9.333 8.333 10.667 9.333M24 4.667C24 7.667 22.667 8.333 21.333 9.333"/><path d="M14.334 18C14.334 16 9 15.667 8.334 11.667C7.667 8 11 6.667 16 6.667C21 6.667 24.334 8 23.667 11.667C23 15.667 17.667 16 17.667 18"/><path d="M16 18C13.667 17 11 18 11 20C11 22.333 13.667 23.667 16 23C18.333 23.667 21 22.333 21 20C21 18 18.333 17 16 18Z"/><path d="M15 23.333V27.333M17 23.333V27.333"/></g><circle cx="18.667" cy="20" r="1.33" fill="#2d80c3"/></svg></span><span>Мужская репродуктивная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="hon"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M12.334 3.667V9.667C12.334 11.667 9.667 12.667 9.667 14.667C9.667 16.333 11 17.333 12.334 17.333C13.667 17.333 14.334 16 15.334 16C16.334 16 17 17 18.334 16.667C20 16.333 20.667 15 20 13.333C19.334 11.667 17.667 11 17.667 9.333V3.667"/><path d="M12.666 28.333L13 23.667C13 22 10.666 21.667 10.333 19.667C10 18.667 11 18.333 12 18.667C14.333 19.667 16.666 19.667 19 18.667C20 18.333 20.666 19 20.333 20C20 21.667 17.666 22.333 17.333 24L17 28.333"/><path d="M20 28.333L21 24C21 23 20.667 22.333 21.333 21.667C22 21 23 21.667 23 22.667C23 23.667 22.333 24 22.333 25L21.667 28.333"/></g><circle cx="21.667" cy="17" r="1.33" fill="#1aa3a6"/></svg></span><span>Костно-мышечная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="bro"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M12.334 9.333C9.667 10.333 7.334 14.333 6.334 18.667C5.667 21.667 5.667 25 7.334 26.333C8.667 27.333 12 26 13.334 24.667C14 24 14 22.667 14 21.333V12C14 10 13.334 9 12.334 9.333Z"/><path d="M19.667 9.333C22.333 10.333 24.667 14.333 25.667 18.667C26.333 21.667 26.333 25 24.667 26.333C23.333 27.333 20 26 18.667 24.667C18 24 18 22.667 18 21.333V12C18 10 18.667 9 19.667 9.333Z"/><path d="M15 5V13.333C15 14.667 13 15.667 11.333 17M17 5V13.333C17 14.667 19 15.667 20.666 17"/><path d="M15 7H17M15 9H17M15 11H17"/></g><circle cx="21.666" cy="20.333" r="1.33" fill="#e76e4f"/></svg></span><span>Органы дыхания</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="tir epi pan sup"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M13.667 13.667V5C15.222 4.333 16.778 4.333 18.334 5V13.667M13.667 18.667V27C15.222 27.667 16.778 27.667 18.334 27V18.667"/><path d="M13.667 7.333C15.222 7.778 16.778 7.778 18.334 7.333M13.667 10.333C15.222 10.778 16.778 10.778 18.334 10.333M13.667 21.333C15.222 21.778 16.778 21.778 18.334 21.333M13.667 24.333C15.222 24.778 16.778 24.778 18.334 24.333"/><path d="M14.334 14.667C12.667 14 13 9.667 10.334 8.333C7.667 7 6.667 11 7 15C7.334 19.333 9 23.667 11.334 23.667C13.334 23.667 13 19.333 14.334 18C15 17.333 17 17.333 17.667 18C19 19.333 18.667 23.667 20.667 23.667C23 23.667 24.667 19.333 25 15C25.334 11 24.334 7 21.667 8.333C19 9.667 19.334 14 17.667 14.667C16.667 15.333 15.334 15.333 14.334 14.667Z"/></g><circle cx="21.666" cy="15.667" r="1.33" fill="#8e4aa8"/></svg></span><span>Эндокринная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="tim"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M16 3.333C13 5.333 9.333 6.667 6 7.333V15C6 21.333 10 26 16 28.667C22 26 26 21.333 26 15V7.333C22.667 6.667 19 5.333 16 3.333Z"/><path d="M15.667 10.333C19 9.667 22 12.333 21.667 15.667C22.333 19 19.667 21.667 16.333 21.667C13 22.333 10 19.667 10.333 16.333C9.667 13 12.333 10.667 15.667 10.333Z"/><path d="M15 13.667C16.667 13 18.333 14.333 18 16C18 17.667 16.333 18.667 15 17.667C13.333 17 13.333 14.667 15 13.667Z"/></g><circle cx="22.333" cy="10" r="1.33" fill="#1e9cc4"/></svg></span><span>Иммунная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="ven gep pan"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M13 4.333V11C13 14.667 14.666 16 13 18C11.666 19.667 9.666 19 8 20C6.333 21 5.333 22.333 5.333 24"/><path d="M16.333 4.333V11C16.333 13 17 14 18.333 12C20.333 9 24.667 10 26 13.667C28 18.667 25.333 24.333 20.667 26.333C16.667 28 12.667 26.333 10.333 24C9 22.667 8 23 8 24.667"/></g><circle cx="20.667" cy="19" r="1.33" fill="#008f72"/></svg></span><span>Желудочно-кишечный тракт</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="oft"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M4.667 17.333C10 10.333 22 10.333 27.334 17.333C22 24.333 10 24.333 4.667 17.333Z"/><path d="M20 17.333C20 19.543 18.209 21.333 16 21.333C13.791 21.333 12 19.543 12 17.333C12 15.124 13.791 13.333 16 13.333C18.209 13.333 20 15.124 20 17.333Z"/><path d="M9 13.333L7.333 10.667M16 12.083V9M23 13.333L24.666 10.667"/></g><circle cx="16" cy="17.333" r="1.33" fill="#5c4097"/></svg></span><span>Органы зрения</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="ova"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M11.667 10.667C10 8 7 6.667 5 8.333C3 10 4 12.333 5.333 13"/><path d="M20.333 10.667C22 8 25 6.667 27 8.333C29 10 28 12.333 26.666 13"/><path d="M11.667 10.667C13 9.333 14.334 10.667 16 10.667C17.667 10.667 19 9.333 20.334 10.667C21.667 13 20 16.333 18.334 18.333C17.334 19.667 17.334 21.667 17.667 24.333C16.556 25 15.445 25 14.334 24.333C14.667 21.667 14.667 19.667 13.667 18.333C12 16.333 10.334 13 11.667 10.667Z"/><path d="M13.334 13C15.112 13.889 16.89 13.889 18.667 13M16 14V22.333"/><path d="M9.417 12.873C9.845 13.791 9.11 15.039 7.775 15.662C6.44 16.284 5.011 16.045 4.583 15.127C4.155 14.209 4.891 12.961 6.225 12.338C7.56 11.716 8.989 11.955 9.417 12.873Z"/><path d="M27.417 15.127C26.989 16.045 25.56 16.284 24.226 15.662C22.891 15.039 22.156 13.791 22.584 12.873C23.012 11.955 24.44 11.716 25.775 12.338C27.11 12.961 27.845 14.209 27.417 15.127Z"/></g><circle cx="25.334" cy="14" r="1.33" fill="#cf6b67"/></svg></span><span>Женская репродуктивная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="cer epi"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M8.333 21.667C6 21.667 4.333 20 5 17.667C3.333 15.667 4.333 13 6.333 12C6 9.667 8.333 8 10.666 8.333C12 6 15 6 17 7.333C19.333 6 22.333 7.333 23 9.333C25.666 9.333 27.666 11.667 27 14C29 16.333 27.333 19.333 25.333 20C25 22.667 22.333 24 20 23L20.666 26.333H18L16.333 22.333C13.666 23.667 10.333 23.667 8.333 21.667Z"/><path d="M10.666 8.333C9.666 10 10.333 11.667 12 12.333C14 13 14.333 15 13 16.333"/><path d="M6.333 12C8.333 11.667 9.666 13 9.333 14.667C7 14.667 6.333 16.667 7.333 18"/><path d="M17 7.333C15.666 9.333 16.333 11 18 11.667C19.333 12.667 19 14.333 17.666 15.333"/><path d="M8.333 21.667C8 19.667 9.666 18.333 11.666 19C13.333 17.333 15.666 18 16.333 20"/><path d="M25.333 20C24 18.333 21.666 18.667 20.333 20.333C19 21.667 17.666 22 16.333 22.333"/><path d="M26.666 14.333C25 13.333 23.333 14 23 15.667C21 15.333 19.666 16.667 20 18"/></g><circle cx="21.666" cy="11.333" r="1.33" fill="#4fa843"/></svg></span><span>Нервная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="ren"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M11 6C7.333 5.667 5 9.333 5 13.333C5 17.333 7 20 10 19.667C12.333 19.333 13.667 17.667 13.333 16.333C13 15 11 15.333 11 13.333C11 11.333 13.333 11.333 13.667 9.667C14 8 12.667 6.333 11 6Z"/><path d="M21 6C24.667 5.667 27 9.333 27 13.333C27 17.333 25 20 22 19.667C19.667 19.333 18.334 17.667 18.667 16.333C19 15 21 15.333 21 13.333C21 11.333 18.667 11.333 18.334 9.667C18 8 19.334 6.333 21 6Z"/><path d="M11.333 14.333C14.333 14.333 14.333 17.667 14.333 20.333V26"/><path d="M20.666 14.333C17.666 14.333 17.666 17.667 17.666 20.333V26"/></g><circle cx="8.333" cy="11.333" r="1.33" fill="#a68a00"/></svg></span><span>Мочевыделительная система</span></button><button class="pill chip sys" type="button" aria-pressed="false" data-f="sup"><span class="sico-w"><svg class="sico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".67"><path d="M15.667 11.333C11.334 9.667 7.667 13 7.334 18C6.667 23 9.334 26.667 13.334 26.667C17 26.667 20 24 19.667 21.333C19.334 19.333 16.334 19.667 16 17.667C15.667 15.667 19.334 15.667 19.334 13.667C19.334 12.333 17.667 11.667 15.667 11.333Z"/><path d="M9.667 10.333C10.667 8.333 12.334 6 14 5.667C16 5.667 18 7.667 19.334 10C16.667 9.333 15.334 9 14 9.333C12.334 9.333 11 10 9.667 10.333Z"/><path d="M25 12L21.667 16H24L23 19.333L26.667 14.667H24.334L25 12Z"/></g><circle cx="14.667" cy="7.333" r="1.33" fill="#e7a14b"/></svg></span><span>Экстремальные стрессорные нагрузки</span></button></div></div>
+  <div class="cards c4 catalog"><article class="cx prep" data-k="bro"><div class="cx__pack"><span class="circ" style="--c:#e76e4f"><img src="img/rev/pack-bro.webp" alt="Бронхаламин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Бронхаламин Классик</h3><p class="t-body">Поддержка функции органов дыхания</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="vaz"><div class="cx__pack"><span class="circ" style="--c:#f16a2a"><img src="img/rev/pack-vaz.webp" alt="Вазаламин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Вазаламин Классик</h3><p class="t-body">Поддержка функции сосудистой системы</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="ven"><div class="cx__pack"><span class="circ" style="--c:#008f72"><img src="img/rev/pack-ven.webp" alt="Вентрамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Вентрамин Классик</h3><p class="t-body">Поддержка функции желудка</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="gep"><div class="cx__pack"><span class="circ" style="--c:#d47a19"><img src="img/rev/pack-gep.webp" alt="Гепатамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Гепатамин Классик</h3><p class="t-body">Поддержка функции печени</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="kor"><div class="cx__pack"><span class="circ" style="--c:#e51e47"><img src="img/rev/pack-kor.webp" alt="Корамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Корамин Классик</h3><p class="t-body">Поддержка функции сердца</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="ova"><div class="cx__pack"><span class="circ" style="--c:#cf6b67"><img src="img/rev/pack-ova.webp" alt="Овариамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Овариамин Классик</h3><p class="t-body">Поддержка функции яичников</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="oft"><div class="cx__pack"><span class="circ" style="--c:#5c4097"><img src="img/rev/pack-oft.webp" alt="Офталамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Офталамин Классик</h3><p class="t-body">Поддержка функции органов зрения</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="pan"><div class="cx__pack"><span class="circ" style="--c:#984d43"><img src="img/rev/pack-pan.webp" alt="Панкрамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Панкрамин Классик</h3><p class="t-body">Поддержка функции поджелудочной железы</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="pro"><div class="cx__pack"><span class="circ" style="--c:#2d80c3"><img src="img/rev/pack-pro.webp" alt="Просталамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Просталамин Классик</h3><p class="t-body">Поддержка функции предстательной железы</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="ren"><div class="cx__pack"><span class="circ" style="--c:#a68a00"><img src="img/rev/pack-ren.webp" alt="Ренисамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Ренисамин Классик</h3><p class="t-body">Поддержка функции почек</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="sup"><div class="cx__pack"><span class="circ" style="--c:#e7a14b"><img src="img/rev/pack-sup.webp" alt="Супренамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Супренамин Классик</h3><p class="t-body">Поддержка функции надпочечников</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="tes"><div class="cx__pack"><span class="circ" style="--c:#3b79a4"><img src="img/rev/pack-tes.webp" alt="Тесталамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Тесталамин Классик</h3><p class="t-body">Поддержка функции семенников</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="tim"><div class="cx__pack"><span class="circ" style="--c:#1e9cc4"><img src="img/rev/pack-tim.webp" alt="Тимусамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Тимусамин Классик</h3><p class="t-body">Поддержка функции защитных сил организма</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="tir"><div class="cx__pack"><span class="circ" style="--c:#8e4aa8"><img src="img/rev/pack-tir.webp" alt="Тирамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Тирамин Классик</h3><p class="t-body">Поддержка функции щитовидной железы</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="hon"><div class="cx__pack"><span class="circ" style="--c:#1aa3a6"><img src="img/rev/pack-hon.webp" alt="Хондрамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Хондрамин Классик</h3><p class="t-body">Поддержка функции опорно-двигательного аппарата</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="cer"><div class="cx__pack"><span class="circ" style="--c:#4fa843"><img src="img/rev/pack-cer.webp" alt="Церебрамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Церебрамин Классик</h3><p class="t-body">Поддержка функции головного мозга</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article><article class="cx prep" data-k="epi"><div class="cx__pack"><span class="circ" style="--c:#6e8f2e"><img src="img/rev/pack-epi.webp" alt="Эпифамин Классик"></span></div><div class="cx__txt"><h3 class="t-h3">Эпифамин Классик</h3><p class="t-body">Поддержка функции эндокринной системы</p></div><div><a class="more t-cap" href="#">Подробнее<span>→</span></a></div></article></div>
+  <button class="more lg showmore cat-more" type="button">Смотреть ещё<span>↓</span></button>
+</section>
+
+<section class="sec">
+  <div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>польза</span></div>
+  <h2 class="t-h2 two">Польза: <span>важное о Цитаминах</span></h2>
+  <ul class="list t-bodyl"><li><span>Цитамины не замещают функцию органов, а помогают нормализовать и продлить их работу. Цитамины легко и органично «встраиваются» в процессы жизнедеятельности человеческого организма.</span></li><li><span><b>У Цитаминов нет побочных эффектов.</b> Пептиды, лежащие в основе Цитаминов, действуют на те или иные органы (ткани) адресно, обладают мягким нормализующим эффектом и не накапливаются в организме.</span></li><li><span>Продуктами разложения пептидов, лежащих в основе Цитаминов, являются природные аминокислоты. Благодаря этому приём Цитаминов имеет крайне низкую вероятность развития токсических эффектов даже в больших дозах.</span></li><li><span><b>У Цитаминов нет синдрома отмены</b> — эффекта ухудшения состояния здоровья после прекращения приёма препарата. Это происходит благодаря высокой активности и быстрому выведению из организма.</span></li><li><span>Цитамины содержат необходимые микроэлементы и минеральные вещества (медь, цинк, магний, марганец, железо, фосфор, калий, кальций, натрий и др.), а также витамины (тиамин, рибофлавин, ниацин, ретинол, токоферол) в легкоусвояемой форме.</span></li><li><span><b>В составе Цитаминов нет консервантов</b>, красителей, ароматизаторов и каких-либо других токсичных, чужеродных для организма человека компонентов.</span></li><li><span>Цитамины совместимы с любыми питательными и лекарственными веществами, в том числе и гормональными средствами.</span></li></ul>
+</section>
+
+<section class="sec">
+  <div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>отзывы</span></div>
+  <h2 class="t-h2 two">Свежие <span>отзывы</span></h2>
+  <div class="rating">
+    <div class="rating__score"><b class="t-stat">4,9</b><span class="stars lg" aria-label="5 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="t-cap">69 отзывов</span></div>
+    <div class="rating__bars"><div class="bar"><span class="stars " aria-label="5 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><i><u style="width:94.2%"></u></i><span class="t-cap">65</span></div><div class="bar"><span class="stars " aria-label="4 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><i><u style="width:5.8%"></u></i><span class="t-cap">4</span></div><div class="bar"><span class="stars " aria-label="3 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><i><u style="width:0.0%"></u></i><span class="t-cap">0</span></div><div class="bar"><span class="stars " aria-label="2 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><i><u style="width:0.0%"></u></i><span class="t-cap">0</span></div><div class="bar"><span class="stars " aria-label="1 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><i><u style="width:0.0%"></u></i><span class="t-cap">0</span></div></div>
+    <a class="more t-cap" href="#">Добавить отзыв<span>→</span></a>
+  </div>
+  <div class="revs"><article class="rev"><i class="ava" aria-hidden="true"></i><div class="rev__meta"><span class="stars " aria-label="5 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><b>Наталья С.</b><span class="t-cap">15.11.2026</span><img class="lg-ozon" src="img/rev/logo-ozon.webp" alt="Ozon"></div><p class="t-body">Впечатление отличное. Беру не в первый раз. И отзыв писала. Для меня в лечении очень важны цитамины. Когда здоровая, пью одни, когда болею, в комплексе с более серьёзными. Мне кажется и заболела, потому как последнее время думала, потом куплю. Коробка пришла немного мятая, зато в мешочке. Да мне и не важно, главное, что внутри всё отлично.</p></article><article class="rev"><i class="ava" aria-hidden="true"></i><div class="rev__meta"><span class="stars " aria-label="5 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><b>Ния</b><span class="t-cap">10.11.2026</span><img class="lg-ozon" src="img/rev/logo-ozon.webp" alt="Ozon"></div><p class="t-body">Пару раз в год пропиваю супренамин и ренисамин для профилактики. Вообще цитамины рабочий бад. У меня иногда обостряется жкб и я пролечивсь вентрамином, панкрамином, гепатамином и забываю о проблеме надолго.</p></article><article class="rev"><i class="ava" aria-hidden="true"></i><div class="rev__meta"><span class="stars " aria-label="5 из 5"><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><b>Кристина</b><span class="t-cap">09.11.2026</span><img class="lg-ozon" src="img/rev/logo-ozon.webp" alt="Ozon"></div><p class="t-body">супер-результат!!! когда нет возможности восстанавливать силы, а работа интеллектуальная — это лучшая помощь без побочек! приобретаю комплексно но 3 пачки к примеру: сердце, капилляры, мозг и т. п. уже который раз. результаты видно не сразу, эффект накопительный.</p></article></div>
+  <a class="more t-cap" href="Цитамины_отзывы.html">Читать все отзывы<span>→</span></a>
+</section>
+
+<section class="faq" id="faq">
+  <div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>вопрос-ответ</span></div>
+  <h2 class="t-h2">Вопрос-ответ</h2>
+  <div class="qs"><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Есть ли побочные действия у цитаминов?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Цитамины – это комплексы биорегуляторных пептидов, получаемые из органов и тканей животных. Пептиды животных идентичны человеческим и подвергаются нескольким уровням очистки, но в редких случаях могут встречаться аллергические реакции на фрагменты белков, входящие в состав цитаминов.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>С какого возраста можно применять цитамины?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Цитамины разработаны с целью профилактики и коррекции возрастных изменений различных органов и тканей, поэтому, как правило, назначаются взрослым пациентам. Применение цитаминов в профилактических целях помогает поддержать и укрепить здоровье, предотвратить развитие заболеваний и достигнуть активного долголетия.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Что входит в состав цитаминов?</span><i>+</i></button><div class="q__a"><div><p class="t-body">По своему составу цитамины являются комплексами натурального происхождения, содержащими пептиды, аминокислоты, микроэлементы, минеральные вещества (медь, цинк, магний, марганец, железо, фосфор, калий, кальций, натрий и др.) и витамины (тиамин, рибофлавин, ниацин, ретинол, токоферол и др.), представленные в легкоусвояемой форме, что обусловливает их высокую пищевую и физиологическую ценность.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Можно ли купить цитамины без рецепта?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Цитамины — это биологически активные добавки к пище, поэтому продаются в аптеках без рецепта. Для того чтобы определить, какие именно цитамины могут быть вам показаны, можно задать вопрос или получить бесплатную консультацию.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Как действуют пептиды в составе цитаминов?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Механизм биологического действия цитаминов заключается в особенности веществ, которые лежат в основе препарата – пептидов. Пептиды – это биологически активные вещества, представляющие собой белковое соединение из нескольких аминокислот, они регулируют внутриклеточные процессы и обеспечивают нормальную работу органов и тканей. Все пептиды имеют свою «специализацию»: попадая в организм человека, они поступают именно в те органы, для которых предназначены. Встретившись со стареющей клеткой, для которой зачастую характерны повреждения структуры, пептиды насыщают ее белковым «коктейлем», восстанавливая ее функцию. Встретившись с молодыми клетками, пептиды посредством участия в обменных процессах способствуют их «подготовке» к полноценному развитию и становлению в зрелые формы. Посредством участия в процессах клеточного обмена пептиды оказывают положительное влияние на функционирование взрослых здоровых клеток, предотвращая их преждевременное старение. Таким образом, цитамины обладают не только восстанавливающим свойством в отношении старых, повреждённых клеток, но также и профилактическим эффектом в отношении молодых, здоровых клеток.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Можно ли применять цитамины с другими лекарственными средствами?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Цитамины совместимы с любыми питательными и лекарственными веществами, в том числе и с гормональными средствами. В клинических исследованиях и последующей медицинской практике цитамины активно использовались в комплексной терапии различных состояний. За время практического применения несовместимости с другими лекарственными препаратами не выявлено.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Есть ли противопоказания для приема цитаминов?</span><i>+</i></button><div class="q__a"><div><p class="t-body">В настоящее время противопоказаниями для приема цитаминов является только беременность и период грудного вскармливания, поскольку для этих групп не проводились клинические исследования действия цитаминов, а также противопоказанием является непереносимость компонентов препарата.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Как понять, какие цитамины нужны организму?</span><i>+</i></button><div class="q__a"><div><p class="t-body">На сегодняшний день существует 17 цитаминов, предназначенных для различных органов и систем. Все пептидные биорегуляторы работают адресно. Цитамины могут активировать процесс синтеза белка только в том органе, из которого он был получен. Это называется тропность или тканеспецифичность. Овариамин Классик (цитамин для яичников) запускает метаболизм клеток яичников, Корамин Классик (цитамин для миокарда) регулирует метаболизм клеток сердца и так далее. Чтобы определить, какой цитамин применим для вас, проконсультируйтесь с лечащим врачом.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Можно ли принимать несколько цитаминов одновременно?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Да, прием нескольких цитаминов одновременно возможен. Мы рекомендуем проконсультироваться с лечащим врачом, прежде чем начинать прием нескольких цитаминов сразу.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Цитамины часто применяют спортсмены, это что, допинг?</span><i>+</i></button><div class="q__a"><div><p class="t-body">Несмотря на имеющиеся сообщения об использовании цитаминов спортсменами для ускорения метаболизма клеток, цитамины не являются допингом. Применение цитаминов нормализует обменные процессы в клетках соответствующего органа и не приводит к изменениям в составе крови.</p></div></div></div></div>
+</section>
+
+<form class="consult wide" onsubmit="return false">
+  <div class="consult__head"><h2 class="t-h2">Получить бесплатную консультацию</h2><p class="t-h3">по применению препарата</p></div>
+  <div class="fields"><input class="field t-body" placeholder="Имя*" aria-label="Имя*" required><input class="field t-body" placeholder="Телефон*" aria-label="Телефон*" type="tel" required><input class="field t-body" placeholder="E-mail" aria-label="E-mail" type="email"><input class="field t-body" placeholder="Код с картинки*" aria-label="Код с картинки*" required></div>
+  <div class="consult__foot">
+    <label class="agree t-body"><input type="checkbox"><i aria-hidden="true"></i><span>Я даю согласие на обработку <a href="#">персональных данных</a></span></label>
+    <div class="consult__btns"><a class="more lg t-cap" href="#">Жду звонка<span>→</span></a><button class="btn-buy" type="submit"><span>Купить</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></button></div>
+  </div>
+</form>
+
+</main>
+
+<footer class="foot"><div class="foot__in"><div class="foot__grid">
+  <div class="fbuy">
+    <div class="fbuy__logo"><img src="img/neuro/5b3b8e18284e.webp" alt="Цитамины"><span>импульс для работы органов и тканей</span></div>
+    <div class="fbuy__nav"><nav class="t-cap"><a href="#">Каталог</a><a href="#">Статьи</a><a href="#">О бренде</a></nav>
+      <a class="btn-buy light" href="#buy"><span>Купить комплекс</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span></a></div>
+    <img class="fbuy__ball b1" src="img/neuro/9c617abcebd8.webp" alt="">
+    <img class="fbuy__ball b2" src="img/neuro/94d52bbc2f1a.webp" alt="">
+    <img class="fbuy__ball b3" src="img/neuro/ea63996a0fa0.webp" alt="">
+  </div>
+  <div class="contacts">
+    <div class="consult"><div><small>Бесплатная консультация</small><b class="t-stat">8 800 333-43-76</b></div>
+      <div class="consult__mail"><a href="mailto:inform@geropharm.ru">inform@geropharm.ru</a><svg width="80" height="36" viewBox="0 0 80 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="18" fill="#3A2A22"/><path d="m11.25 24 .975-2.925c-1.743-2.578-1.07-5.904 1.575-7.78 2.644-1.876 6.443-1.723 8.884.36 2.441 2.082 2.771 5.449.772 7.875-2 2.426-5.711 3.161-8.681 1.72L11.25 24Z" stroke="#fff" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" width="36" height="36" rx="18" fill="#3A2A22"/><path d="m64.25 16.5-3 3 4.5 4.5 3-12-13.5 5.25 3 1.5 1.5 4.5 2.25-3" stroke="#fff" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="cities">
+      <div class="city"><small>Москва</small><b>+7 (495) 995-09-17</b><p>123112, Москва, Пресненская наб., д. 6, стр. 2, подъезд 3, Москва-Сити, башня «Империя», 47 этаж</p></div>
+      <div class="city"><small>Санкт-Петербург</small><b>+7 (812) 703-79-75</b><p>197046, Санкт-Петербург, ул. Чапаева 15, корп. 2В, б/ц Сенатор, 9 этаж</p></div>
+    </div>
+  </div></div>
+  <a class="foot__low t-cap" href="#">Пользовательское соглашение</a>
+</div></footer>
+</div>
+</div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__head"><img src="img/neuro/c5a3cbf4606e.webp" alt="Цитамины" width="177" height="53">
+    <div class="mnav__act"><button class="iconbtn" data-close aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="#24272B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="btn-buy round" href="#buy" data-close><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a></div></div>
+  <nav class="menu__panel">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" stroke="#8A949C" stroke-width="1.6"/><path d="M12.2 12.2 16 16" stroke="#8A949C" stroke-width="1.6" stroke-linecap="round"/></svg><input placeholder="Поиск по статьям" aria-label="Поиск по статьям"></label>
+    <a class="menu__item is-active" href="#">Каталог<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 12l4-4-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="menu__item" href="#">Статьи<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 12l4-4-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="menu__item" href="#">О бренде<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 12l4-4-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <a class="btn-buy full" href="#buy" data-close><span>Купить комплекс</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+</div>
+
+<script>
+{
+/* mobile menu */
+const menu=document.getElementById('menu');
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',()=>{menu.classList.add('is-open');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
+menu.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{menu.classList.remove('is-open');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}));
+
+/* FAQ: открываются только вопросы с ответом; без ответа — просто строка */
+const qs=[...document.querySelectorAll('.q')];
+const setQ=(q,o)=>{q.classList.toggle('is-open',o);q.querySelector('.q__btn').setAttribute('aria-expanded',o);q.querySelector('i').textContent=o?'–':'+';};
+qs.forEach(q=>{const has=q.querySelector('.q__a>div').textContent.trim().length>0;q.classList.toggle('has-a',has);setQ(q,false);if(has)q.querySelector('.q__btn').addEventListener('click',()=>setQ(q,!q.classList.contains('is-open')));});
+
+/* состав: вкладки и сетка в колонках */
+const tabs=[...document.querySelectorAll('[data-tab]')],grids=[...document.querySelectorAll('[data-panel]')];
+const layG=()=>{const c=innerWidth>=1024?3:innerWidth>=600?2:1;grids.forEach(g=>{const rows=[...g.children],r=Math.ceil(rows.length/c);g.style.setProperty('--c',c);g.style.setProperty('--r',r);rows.forEach((x,k)=>x.classList.toggle('nob',(k%r)===r-1||k===rows.length-1));});};
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===t;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on);});grids.forEach(g=>g.hidden=g.dataset.panel!==t.dataset.tab);}));
+layG();addEventListener('resize',layG);
+
+/* применение: фильтр каталога по системе организма */
+const sc=[...document.querySelectorAll('.chips .chip')],cards=[...document.querySelectorAll('.catalog .cx')],cm=document.querySelector('.cat-more');
+let shown=3,cur='*';
+const mob=()=>innerWidth<600;
+const apply=()=>{const ks=cur==='*'?null:cur.split(' ');let n=0;
+  cards.forEach(c=>{const on=!ks||ks.includes(c.dataset.k);c.classList.toggle('is-hidden',!on);if(on){c.classList.toggle('is-more',mob()&&n>=shown);n++}else c.classList.remove('is-more')});
+  cm.hidden=!mob()||n<=shown;};
+sc.forEach(c=>c.addEventListener('click',()=>{sc.forEach(x=>{const on=x===c;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',on);});cur=c.dataset.f;shown=3;apply();}));
+cm.addEventListener('click',()=>{shown+=6;apply();});
+apply();addEventListener('resize',apply);
+/* рейтинг: полоски заполняются при появлении */
+const bars=[...document.querySelectorAll('.rating__bars u')];bars.forEach(u=>{u.dataset.w=u.style.width;u.style.width='0'});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){bars.forEach(u=>u.style.width=u.dataset.w);o.disconnect();}}).observe(document.querySelector('.rating'));
+}
+</script>
+</body></html>
