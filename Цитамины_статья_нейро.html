@@ -384,6 +384,28 @@ ul{list-style:none;padding:0}
 .head__visual--alt{background:#b8bcbf}
 @media (max-width:599px){.head__visual--alt{height:355px}.head__visual--alt h2{top:37px}}
 .cover--alt .cover__title{top:256px}
+
+.swipe{display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;transition:opacity .3s}
+.swipe span{color:var(--text-placeholder);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body>.swipe{margin-top:-48px}
+.swipe button{flex:none;width:36px;height:36px;border-radius:18px;background:#a29b95;color:var(--white);font-size:16px;line-height:24px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.swipe button:hover{background:#8f8780}
+.swipe.is-end{opacity:.4}
+.chips .swipe{margin:0 24px}
+@media (max-width:599px){.swipe.is-on{display:flex}}
+
+/* аптеки в один ряд: десктоп — 6 в ряд, планшет и мобилка — лента с подсказкой */
+.strip--all .strip__track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;width:100%}
+@media (max-width:1023px){
+.strip--all{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip--all::-webkit-scrollbar{display:none}
+.strip--all .strip__track{display:flex;gap:12px;width:max-content;grid-template-columns:none}
+.strip--all .store{flex:none;width:170px}
+.strip--all+.swipe.is-on{display:flex}
+.strip--all+.swipe{margin:0 12px}
+.strip--all[data-swipe]{padding-bottom:0}
+}
+@media (max-width:599px){.strip--all .store{width:161px}}
 </style></head>
 <body><div class="page"><i class="glow" style="width:800px;height:800px;left:-300px;top:1500px;background:rgba(238,189,128,.35)"></i><i class="glow" style="width:900px;height:900px;right:-400px;top:4200px;background:rgba(248,191,185,.3)"></i><div class="content">
 <header class="nav"><div class="nav__in">
@@ -505,7 +527,7 @@ requestAnimationFrame(frame);
   <div class="dd" role="menu"><label class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" stroke="#8A949C" stroke-width="1.6"/><path d="M12.2 12.2 16 16" stroke="#8A949C" stroke-width="1.6" stroke-linecap="round"/></svg><input placeholder="Найти свою аптеку" aria-label="Найти свою аптеку"></label><a href="#">Яндекс Маркет<span>→</span></a><a href="#">Wildberries<span>→</span></a><a href="#">Ozon<span>→</span></a><a href="#">Apteka.ru<span>→</span></a><a href="#">Здравсити<span>→</span></a><a href="#">Ютека<span>→</span></a></div>
   <div class="buy__more">
     <p class="t-lead">Или купить в аптеках и на маркетплейсах по отдельности:</p>
-    <div class="strip strip--all"><div class="strip__track"><a class="store" href="#" aria-label="Wildberries"><img src="img/neuro/53e30c025b11.webp" alt="Wildberries"></a><a class="store" href="#" aria-label="Ozon"><img src="img/neuro/4547da75642d.webp" alt="Ozon"></a><a class="store" href="#" aria-label="Яндекс Маркет"><img src="img/neuro/62eb6598b31a.webp" alt="Яндекс Маркет"></a><a class="store" href="#" aria-label="Здравсити"><img src="img/neuro/7bb8e1990c27.webp" alt="Здравсити"></a><a class="store" href="#" aria-label="Ютека"><img src="img/neuro/2099c7df8eab.webp" alt="Ютека"></a><a class="store" href="#" aria-label="Apteka.ru"><img src="img/neuro/017102480df9.webp" alt="Apteka.ru"></a></div></div>
+    <div class="strip strip--all" data-swipe="Листайте, чтобы увидеть всё"><div class="strip__track"><a class="store" href="#" aria-label="Wildberries"><img src="img/neuro/53e30c025b11.webp" alt="Wildberries"></a><a class="store" href="#" aria-label="Ozon"><img src="img/neuro/4547da75642d.webp" alt="Ozon"></a><a class="store" href="#" aria-label="Яндекс Маркет"><img src="img/neuro/62eb6598b31a.webp" alt="Яндекс Маркет"></a><a class="store" href="#" aria-label="Здравсити"><img src="img/neuro/7bb8e1990c27.webp" alt="Здравсити"></a><a class="store" href="#" aria-label="Ютека"><img src="img/neuro/2099c7df8eab.webp" alt="Ютека"></a><a class="store" href="#" aria-label="Apteka.ru"><img src="img/neuro/017102480df9.webp" alt="Apteka.ru"></a></div></div>
   </div>
 </section><section class="faq" id="faq"><div class="label t-cap"><img src="img/neuro/7b57d254a2fb.webp" width="18" height="21" alt=""><span>вопросы</span></div><h2 class="t-h2 two">FAQ</h2><div class="qs"><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Кому подойдет комплекс Цитаминов при хронической усталости, стрессе и выгорании</span><i>+</i></button><div class="q__a"><div><p class="t-bodyl">Комплекс подойдет абсолютному большинству взрослых людей. При наличии хронических заболеваний перед применением курса рекомендуется проконсультироваться с врачом.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>С чем совмещать</span><i>+</i></button><div class="q__a"><div><p class="t-bodyl">Действие Цитаминов направлено на повышение ресурса на клеточном уровне. Их можно сочетать с любыми другими препаратами и биологически активными добавками.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Сколько стоит комплекс?</span><i>+</i></button><div class="q__a"><div><p class="t-bodyl">Стоимость комплекса составит около 9000 рублей в зависимости от места покупки, но как оценить, это много или мало?</p><p class="t-bodyl">Цитамины – российский бренд, производимый из высококачественного сырья по уникальной технологии. Мы сделали все, чтобы масштабировать и максимально сократить стоимость производства, но в силу специфики Цитаминов их невозможно выпускать огромными партиями, что снизило бы стоимость еще сильнее.</p><p class="t-bodyl">Если посмотреть на мировую практику, Цитамины – это доступный способ воспользоваться передовой пептидной терапией, благодаря тому, что речь идет о биологически активных добавках мягкого целенаправленного действия. В некоторых странах развитие пептидной терапии пошло по пути медицинских услуг и в ряде клиник в США аналогичные комплексная работа по пептидному праймингу организма обходится в $1000 - $3000 за курс.</p></div></div></div><div class="q"><button class="q__btn t-lead" aria-expanded="false"><span>Какие полезные привычки помогут продлить и усилить комплекса?</span><i>+</i></button><div class="q__a"><div><ul class="list t-bodyl"><li><span>Для надпочечников: «Дыхание по квадрату» перед сложной задачей Сделайте глубокий вдох на 4 счета, задержите дыхание на 4 счета, медленно выдохните на 4 счета и снова сделайте паузу на 4 счета. Повторите 4–5 циклов. Это мгновенно замедляет пульс и снимает лишнюю нагрузку с надпочечников.</span></li><li><span>Для эпифиза: «Правило теплого света» за час до сна За 60–90 минут до сна выключайте верхний свет и оставляйте только приглушенный торшер или ночник с теплым желтым светом. А на телефоне включите режим Night Shift, который делает экран теплым. Эпифиз поймет, что пора готовить организм к перезагрузке.</span></li><li><span>Для сосудов: «Контрастный душ для кистей и стоп» В конце обычного душа направьте на стопы и ладони прохладную воду на 10–15 секунд, затем снова теплую на 20–30 секунд. Повторите 3 раза, закончив прохладной. Это отлично разгоняет микроциркуляцию и помогает крови быстрее нести кислород к мозгу.</span></li><li><span>Для головного мозга: «Смена привычной руки» Попробуйте почистить зубы, держать кружку, помешивать чай или листать ленту в телефоне нерабочей рукой (левой, если вы правша). Это заставляет включаться спящие участки коры головного мозга, улучшает концентрацию и тренирует когнитивную гибкость буквально за пару минут в день.</span></li></ul></div></div></div></div></section></main>
 <footer class="foot"><div class="foot__in"><div class="foot__grid">
@@ -610,4 +632,13 @@ document.querySelectorAll('[data-ill]').forEach(box=>{
 document.querySelectorAll('.card__video[autoplay]').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
 if(MOB)document.querySelectorAll('.card__video[data-btn]').forEach(v=>{v.parentNode.querySelector('.vbtn').remove();v.preload='auto';v.loop=true;v.muted=true;v.autoplay=true;v.play().catch(()=>{})});
 document.querySelectorAll('.card__img .vbtn').forEach(b=>{const v=b.parentNode.querySelector('video');v.autoplay=false;v.removeAttribute('autoplay');v.pause();v.addEventListener('play',()=>{if(!b.classList.contains('on'))v.pause()});b.addEventListener('click',()=>{b.classList.add('on');v.currentTime=0;v.play()});v.addEventListener('click',()=>{if(!v.paused){v.pause();b.classList.remove('on')}});v.addEventListener('ended',()=>{b.classList.remove('on');v.currentTime=0})});}
-</script></body></html>
+</script><script>
+{document.querySelectorAll('[data-swipe]').forEach(el=>{
+  const h=document.createElement('div');h.className='swipe';
+  h.innerHTML='<span class="t-cap"></span><button type="button" aria-label="Листать вперёд">→</button>';
+  h.querySelector('span').textContent=el.dataset.swipe;el.after(h);
+  const upd=()=>{const over=el.scrollWidth>el.clientWidth+4;h.classList.toggle('is-on',over);h.classList.toggle('is-end',el.scrollLeft+el.clientWidth>=el.scrollWidth-4);};
+  h.querySelector('button').addEventListener('click',()=>{const end=el.scrollLeft+el.clientWidth>=el.scrollWidth-4;el.scrollTo({left:end?0:el.scrollLeft+el.clientWidth*.7,behavior:'smooth'});});
+  el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();});}
+</script>
+</body></html>
