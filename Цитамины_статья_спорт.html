@@ -399,18 +399,19 @@ ul{list-style:none;padding:0}
 .chips .swipe{margin:0 24px}
 @media (max-width:599px){.swipe.is-on{display:flex}}
 
-/* аптеки в один ряд: десктоп — 6 в ряд, планшет и мобилка — лента с подсказкой */
+/* аптеки в один ряд: десктоп и планшет — 6 в ряд, мобилка — лента с подсказкой */
 .strip--all .strip__track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;width:100%}
-@media (max-width:1023px){
+@media (max-width:1023px){.strip--all .strip__track{gap:12px}.strip--all .store{padding:12px}.strip--all .store img{max-width:100%;height:auto;max-height:24px}}
+@media (max-width:599px){
 .strip--all{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .strip--all::-webkit-scrollbar{display:none}
 .strip--all .strip__track{display:flex;gap:12px;width:max-content;grid-template-columns:none}
-.strip--all .store{flex:none;width:170px}
+.strip--all .store{flex:none;width:161px;padding:12px 16px 12px 20px}
+.strip--all .store img{max-width:none;height:24px;max-height:none}
 .strip--all+.swipe.is-on{display:flex}
 .strip--all+.swipe{margin:0 12px}
 .strip--all[data-swipe]{padding-bottom:0}
 }
-@media (max-width:599px){.strip--all .store{width:161px}}
 </style></head>
 <body><div class="page"><i class="glow" style="width:800px;height:800px;left:-300px;top:1500px;background:rgba(238,189,128,.35)"></i><i class="glow" style="width:900px;height:900px;right:-400px;top:4200px;background:rgba(248,191,185,.3)"></i><div class="content">
 <header class="nav"><div class="nav__in">
