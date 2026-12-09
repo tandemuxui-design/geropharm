@@ -612,6 +612,21 @@ ul{list-style:none;padding:0}
 .ob{position:absolute;width:var(--d);aspect-ratio:1;border-radius:50%;translate:-50% -50%;box-shadow:0 5px 12px rgba(107,84,69,.18);animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.ob{animation:none}}
+/* обложка главной: девушка и мячи на орбите — стандарт анимации обложек */
+.hs{display:block;overflow:hidden}
+.hs-d{position:absolute;left:50%;top:0;width:1519px;height:833px;margin-left:-759.5px}
+.hs-m{display:none;width:100%;height:auto;aspect-ratio:760/763;align-self:center;max-width:560px}
+.hs-m.c4{aspect-ratio:640/693}
+/* высветление фона под лого и текстом */
+.hcov__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.42) 30%,rgba(255,255,255,0) 52%)}
+@media (max-width:1023px){.hcov__veil{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.38) 32%,rgba(255,255,255,0) 52%)}}
+.hs .ball{cursor:pointer;outline:none}
+.hs .link{fill:none;stroke:#2b2622;stroke-opacity:.35;stroke-width:1;stroke-dasharray:4 7;vector-effect:non-scaling-stroke}
+.hs .ring{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.hs .lab{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:20px;fill:#2b2622;pointer-events:none}
+@media (min-width:1024px){.hcov__in{height:833px}}
+@media (max-width:1023px){.hs-d{display:none}.hs-m{display:block}.hcov__in{padding-bottom:0!important}}
+
 
 .sec.wide>.sec__head{width:min(var(--col),100%);align-self:center}
 .sec__head{display:flex;flex-direction:column;gap:24px}
@@ -777,7 +792,9 @@ ul{list-style:none;padding:0}
 <main class="body home">
 
 <section class="hcov">
-  <img class="hcov__bg" src="img/home/cover-bg-s.webp" srcset="img/home/cover-bg-s.webp 1519w, img/home/cover-bg.webp 3038w" sizes="100vw" alt="">
+  <img class="hcov__bg" src="img/home/cover2-bg-s.webp?v=3" srcset="img/home/cover2-bg-s.webp?v=3 1519w, img/home/cover2-bg.webp?v=3 3038w" sizes="100vw" alt="">
+  <div class="hcov__veil" aria-hidden="true"></div>
+  <svg class="hs hs-d" viewBox="0 0 1519 833" aria-label="Девушка в центре, вокруг по орбите — мячи Вазаламина, Супренамина и Овариамина"></svg>
   <div class="hcov__in">
     <div class="hcov__txt">
       <h1 class="vh">Цитамины</h1>
@@ -786,9 +803,26 @@ ul{list-style:none;padding:0}
         <p class="t-bodyl">Комплексы пептидов, полипептидов, аминокислот, витаминов и микроэлементов.</p>
         <p class="t-bodyl">Помогают восстановить нормальное функционирование в различных тканях и органах, действуя на клеточном уровне.</p>
       </div>
-      <a class="btn-buy" href="#"><span>Купить комплекс</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 12 12 0M12 9V0H3" stroke="#3A3836" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+      
     </div>
-    <div class="orbit" aria-hidden="true"><img class="ob" src="img/home/ball-sup.webp?v=2" alt="" style="left:11.5%;top:19.2%;--d:14.4%;animation-delay:-0.0s"><img class="ob" src="img/home/ball-vaz.webp?v=2" alt="" style="left:84.0%;top:15.9%;--d:14.4%;animation-delay:-2.1s"><img class="ob" src="img/home/ball-ova.webp?v=2" alt="" style="left:21.3%;top:91.0%;--d:12.9%;animation-delay:-4.2s"></div>
+    <svg class="hs hs-m" viewBox="600 70 760 763" aria-label="Девушка в центре, вокруг по орбите — мячи Вазаламина, Супренамина и Овариамина"></svg>
+  </div>
+</section>
+<section class="hcov">
+  <img class="hcov__bg" src="img/home/cover2-bg-s.webp?v=3" srcset="img/home/cover2-bg-s.webp?v=3 1519w, img/home/cover2-bg.webp?v=3 3038w" sizes="100vw" alt="">
+  <div class="hcov__veil" aria-hidden="true"></div>
+  <svg class="hs hs-d c4" viewBox="0 0 1519 833" aria-label="Девушка жонглирует мячами Овариамина и Супренамина"></svg>
+  <div class="hcov__in">
+    <div class="hcov__txt">
+      
+      <a class="hcov__logo" href="#"><img src="img/neuro/c5a3cbf4606e.webp" alt="Цитамины"><span>импульс для работы органов и тканей</span></a>
+      <div class="hcov__p">
+        <p class="t-bodyl">Комплексы пептидов, полипептидов, аминокислот, витаминов и микроэлементов.</p>
+        <p class="t-bodyl">Помогают восстановить нормальное функционирование в различных тканях и органах, действуя на клеточном уровне.</p>
+      </div>
+      
+    </div>
+    <svg class="hs hs-m c4" viewBox="680 140 640 693" aria-label="Девушка жонглирует мячами Овариамина и Супренамина"></svg>
   </div>
 </section>
 
@@ -923,5 +957,178 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){bars.forEach(u=>u.style
 </script>
 <script>
 {const b=document.querySelector('.askfab');if(b)setInterval(()=>b.classList.toggle('is-guide'),3000);}
+</script>
+<script>
+/* обложка главной: мячи стоят на местах из макета и мягко парят; по орбите по часовой: Вазаламин → Овариамин → Супренамин.
+   По пунктиру бежит импульс цвета мяча-отправителя, цвет меняется только после следующего мяча;
+   дошедший мяч отдаёт волны по силуэту, подписи появляются каскадом, пройденные остаются на 55% */
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const IMG={woman:'img/home/cover3-woman.webp',sil:'img/home/cover3-sil.webp',vaz:'img/home/cover2-ball-vaz.webp',ova:'img/home/cover2-ball-ova.webp',sup:'img/home/cover3-ball-sup.webp'};
+const W={x:661,y:170,w:618,h:663};
+const C=[1001.5,465.5],R=325.5;
+const BALLS=[
+ {img:'vaz',col:'#e0333e',c:[1292.1,324],d:106,a:4,name:'Вазаламин',side:'r',m:'te'},
+ {img:'ova',col:'#cf6b67',c:[689.4,548.9],d:104,a:4,name:'Овариамин',side:'l',m:'t'},
+ {img:'sup',col:'#e6a14a',c:[800.6,206.9],d:106,a:4,name:'Супренамин',side:'l',m:'t'}];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hx=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*t)).join(',')+')';};
+/* путь импульса: орбита по часовой от Вазаламина через низ к Овариамину и Супренамину */
+const P=[],add=(x,y)=>{const q=P[P.length-1];P.push([x,y,q?q[2]+Math.hypot(x-q[0],y-q[1]):0,0]);};
+const ap=g=>[C[0]+R*Math.cos(g*Math.PI/180),C[1]+R*Math.sin(g*Math.PI/180)];
+const ang=b=>Math.atan2(b.c[1]-C[1],b.c[0]-C[0])*180/Math.PI;
+const A0=ang(BALLS[0]);
+for(let g=A0;g<=A0+360;g+=.5)add(...ap(g));
+const L=P[P.length-1][2],N=3;
+const segF=BALLS.map(b=>{let d=ang(b)-A0;d=((d%360)+360)%360;return d/360;});
+const at=f=>{let l=((f%1)+1)%1*L,k=1;while(k<P.length-1&&P[k][2]<l)k++;const a=P[k-1],b=P[k],u=(l-a[2])/((b[2]-a[2])||1);return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[3]];};
+const scenes=[...document.querySelectorAll('svg.hs:not(.c4)')].map((svg,si)=>{
+ const mob=svg.classList.contains('hs-m'),id='hs'+si;
+ const defs=el('defs',{},svg);
+ const mk=el('mask',{id:id+'mk',maskUnits:'userSpaceOnUse',x:0,y:0,width:1519,height:833},defs);
+ el('image',{href:IMG.sil,x:W.x,y:W.y,width:W.w,height:W.h,preserveAspectRatio:'none'},mk);
+ el('feGaussianBlur',{stdDeviation:4},el('filter',{id:id+'bl',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs));
+ const orbit=el('circle',{class:'link',cx:C[0],cy:C[1],r:R},svg);
+ const cometB=el('path',{fill:'none','stroke-width':1.8,'stroke-linecap':'round',filter:`url(#${id}bl)`},svg);
+ el('image',{href:IMG.woman,x:W.x,y:W.y,width:W.w,height:W.h,preserveAspectRatio:'none'},svg);
+ const wv=el('g',{mask:`url(#${id}mk)`},svg),W1=el('g',{filter:`url(#${id}bl)`},wv),W2=el('g',{},wv);
+ const cometT=el('path',{fill:'none','stroke-width':1.8,'stroke-linecap':'round',filter:`url(#${id}bl)`},svg);
+ const bl=el('g',{},svg),labs=el('g',{},svg);
+ const r1=[],r2=[];for(let k=0;k<8;k++){r1.push(el('circle',{fill:'none','stroke-width':8},W1));r2.push(el('circle',{fill:'none','stroke-width':1.1},W2));}
+ const B=BALLS.map((b,i)=>{const g=el('g',{class:'ball',tabindex:0,role:'button','aria-label':b.name},bl);
+  const rings=[0,1,2].map(()=>el('circle',{class:'ring',r:b.d/2,stroke:b.col,opacity:0},g));
+  const sp=el('g',{},g);if(b.img)el('image',{href:IMG[b.img],x:-b.d/2,y:-b.d/2,width:b.d,height:b.d},sp);
+  const lab=el('text',{class:'lab'},labs);lab.textContent=b.name;
+  return Object.assign({},b,{i,g,rings,sp,lab,h:0,lo:0,x:b.c[0],y:b.c[1],side:mob?b.m:b.side});});
+ const sc={svg,mob,B,r1,r2,orbit,cometB,cometT,vis:true,locked:null,resume:null,pos:.001,shown:[0,0,0],lastSeg:-1};
+ B.forEach((b,oi)=>{const on=()=>{clearTimeout(sc.resume);sc.locked=oi;},off=()=>{clearTimeout(sc.resume);sc.resume=setTimeout(()=>{sc.locked=null;},1200);};
+  b.g.addEventListener('mouseenter',on);b.g.addEventListener('mouseleave',off);b.g.addEventListener('focus',on);b.g.addEventListener('blur',off);
+  b.g.addEventListener('click',()=>{sc.locked===oi?off():on();});});
+ return sc;});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const sc=scenes.find(q=>q.svg===e.target);if(sc)sc.vis=e.isIntersecting;}));
+scenes.forEach(sc=>io.observe(sc.svg));
+const LAP=13,TAIL=.13;
+let T=0,last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+=dt;
+ for(const sc of scenes){const cw=sc.svg.clientWidth;if(!sc.vis||!cw)continue;
+  const fs=sc.mob?14*760/cw:20;
+  for(const b of sc.B){const p=b.i*1.37;b.x=b.c[0]+(still?0:Math.cos(T*.9+p)*b.a*.45);b.y=b.c[1]+(still?0:Math.sin(T*1.25+p)*b.a);}
+  sc.orbit.setAttribute('stroke-dashoffset',(still?0:-T*8).toFixed(1));
+  if(still)sc.pos=0;else if(sc.locked===null)sc.pos+=dt/LAP;
+  else{const tgt=segF[sc.locked],dd=((tgt-sc.pos)%1+1.5)%1-.5;sc.pos+=dd*Math.min(1,dt*4);}
+  const pf=((sc.pos%1)+1)%1;let seg=N-1;for(let j=0;j<N;j++)if(pf>=segF[j])seg=j;
+  if(seg!==sc.lastSeg){sc.shown[seg]=1;sc.lastSeg=seg;}
+  const segEnd=seg===N-1?1:segF[seg+1],tt=Math.max(0,Math.min(1,((pf-segF[seg])/(segEnd-segF[seg]))/.12));
+  const actB=sc.B[seg],prvB=sc.B[(seg-1+N)%N],col=mix(prvB.col,actB.col,tt*tt*(3-2*tt));
+  let dB='',dT='',pb=null,pt=null;
+  for(let k=0;k<=36;k++){const q=at(pf-TAIL+TAIL*k/36),s=q[0].toFixed(1)+' '+q[1].toFixed(1);
+   if(q[2]){dT+=(pt?'L':'M')+s;pt=1;pb=null;}else{dB+=(pb?'L':'M')+s;pb=1;pt=null;}}
+  sc.cometB.setAttribute('d',dB||'M0 0');sc.cometT.setAttribute('d',dT||'M0 0');
+  for(const c of [sc.cometB,sc.cometT]){c.setAttribute('stroke',col);c.setAttribute('stroke-opacity',still?0:.9);}
+  for(const b of sc.B){
+   const kz=sc.mob&&b.img?Math.max(1,64*760/cw/b.d):1,dz=b.d*kz;
+   b.h+=((b.i===seg?1:0)-b.h)*Math.min(1,dt*3);
+   b.g.setAttribute('transform',`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) scale(${(1+.06*b.h*(b.img?1:0)).toFixed(4)})`);
+   b.sp.setAttribute('transform',`scale(${kz.toFixed(3)}) rotate(${((b.i%2?-1:1)*360*T/(44+b.i*5)).toFixed(2)})`);
+   b.rings.forEach((r,j)=>{const q=((T*.45+j/3)%1);r.setAttribute('r',(dz/2*(1+.6*q)).toFixed(1));r.setAttribute('opacity',(b.h*.5*(1-q)).toFixed(3));});
+   const want=still?1:(b.i===seg?1:(sc.shown[b.i]?.55:0));b.lo+=(want-b.lo)*Math.min(1,dt*3);
+   const Rr=dz/2,bx=b.c[0],by=b.c[1];let lx,ly,an;
+   if(b.side==='te'){lx=bx+Rr*.2;ly=by-Rr-fs*.7;an='end';}else if(b.side==='b'){lx=bx;ly=by+Rr+fs*1.1;an='middle';}else if(b.side==='t'){lx=bx;ly=by-Rr-fs*.7;an='middle';}else if(b.side==='l'){lx=bx-Rr-fs*.9;ly=by+fs*.35;an='end';}else{lx=bx+Rr+fs*.9;ly=by+fs*.35;an='start';}
+   b.lab.style.fontSize=fs.toFixed(1)+'px';b.lab.style.opacity=b.lo.toFixed(3);b.lab.setAttribute('x',lx.toFixed(1));b.lab.setAttribute('y',ly.toFixed(1));b.lab.setAttribute('text-anchor',an);}
+  if(sc.src!==actB){sc.src=actB;sc.wt=0;}sc.wt=(sc.wt||0)+dt;
+  {const S=sc.src,SP=110,GAP=130,NR=8;
+   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=still?0:Math.min(1,sc.wt*1.2)*Math.sin(Math.PI*Math.min(1,life*1.15))*(1-life*.55);
+    for(const [arr,o] of [[sc.r1,1],[sc.r2,.75]]){const c=arr[j];c.setAttribute('cx',S.x.toFixed(1));c.setAttribute('cy',S.y.toFixed(1));c.setAttribute('r',Math.max(1,r).toFixed(1));c.setAttribute('stroke',S.col);c.setAttribute('stroke-opacity',(op*o).toFixed(3));}}}}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* обложка главной: девушка жонглирует: мячи стоят на местах из макета и мягко парят; пунктир-траектория броска Овариамин → Супренамин → обратно.
+   По пунктиру бежит импульс цвета мяча-отправителя, цвет меняется только после следующего мяча;
+   дошедший мяч отдаёт волны по силуэту, подписи появляются каскадом, пройденные остаются на 55% */
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const IMG={woman:'img/home/cover4-woman.webp',sil:'img/home/cover4-sil.webp',ova:'img/home/cover2-ball-ova.webp',sup:'img/home/cover3-ball-sup.webp'};
+const W={x:717,y:170,w:570,h:663};
+const BALLS=[
+ {img:'ova',col:'#cf6b67',c:[867.4,453.9],d:104,a:4,name:'Овариамин',side:'l',m:'t'},
+ {img:'sup',col:'#e6a14a',c:[1125.6,649.9],d:106,a:4,name:'Супренамин',side:'r',m:'b'}];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hx=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*t)).join(',')+')';};
+/* путь импульса: дуга броска над линией мячей от Овариамина к Супренамину и обратно под ней */
+const P=[],add=(x,y)=>{const q=P[P.length-1];P.push([x,y,q?q[2]+Math.hypot(x-q[0],y-q[1]):0,0]);};
+const B0=BALLS[0].c,B1=BALLS[1].c,M=[(B0[0]+B1[0])/2,(B0[1]+B1[1])/2],DX=B1[0]-B0[0],DY=B1[1]-B0[1],RX=Math.hypot(DX,DY)/2,RY=90;
+const U=[DX/RX/2,DY/RX/2],NV=[U[1],-U[0]];
+const ep=t=>[M[0]+RX*Math.cos(t)*U[0]+RY*Math.sin(t)*NV[0],M[1]+RX*Math.cos(t)*U[1]+RY*Math.sin(t)*NV[1]];
+for(let k=0;k<=720;k++)add(...ep(Math.PI-k*Math.PI/360));
+const L=P[P.length-1][2],N=2;
+const segF=[0,P[360][2]/L];
+const linkD=P.map((q,k)=>(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')+'Z';
+const at=f=>{let l=((f%1)+1)%1*L,k=1;while(k<P.length-1&&P[k][2]<l)k++;const a=P[k-1],b=P[k],u=(l-a[2])/((b[2]-a[2])||1);return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[3]];};
+const scenes=[...document.querySelectorAll('svg.hs.c4')].map((svg,si)=>{
+ const mob=svg.classList.contains('hs-m'),id='hsb'+si;
+ const defs=el('defs',{},svg);
+ const mk=el('mask',{id:id+'mk',maskUnits:'userSpaceOnUse',x:0,y:0,width:1519,height:833},defs);
+ el('image',{href:IMG.sil,x:W.x,y:W.y,width:W.w,height:W.h,preserveAspectRatio:'none'},mk);
+ el('feGaussianBlur',{stdDeviation:4},el('filter',{id:id+'bl',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs));
+ el('image',{href:IMG.woman,x:W.x,y:W.y,width:W.w,height:W.h,preserveAspectRatio:'none'},svg);
+ const orbit=el('path',{class:'link',d:linkD},svg);
+ const cometB=el('path',{fill:'none','stroke-width':1.8,'stroke-linecap':'round',filter:`url(#${id}bl)`},svg);
+ const wv=el('g',{mask:`url(#${id}mk)`},svg),W1=el('g',{filter:`url(#${id}bl)`},wv),W2=el('g',{},wv);
+ const cometT=el('path',{fill:'none','stroke-width':1.8,'stroke-linecap':'round',filter:`url(#${id}bl)`},svg);
+ const bl=el('g',{},svg),labs=el('g',{},svg);
+ const r1=[],r2=[];for(let k=0;k<8;k++){r1.push(el('circle',{fill:'none','stroke-width':8},W1));r2.push(el('circle',{fill:'none','stroke-width':1.1},W2));}
+ const B=BALLS.map((b,i)=>{const g=el('g',{class:'ball',tabindex:0,role:'button','aria-label':b.name},bl);
+  const rings=[0,1,2].map(()=>el('circle',{class:'ring',r:b.d/2,stroke:b.col,opacity:0},g));
+  const sp=el('g',{},g);if(b.img)el('image',{href:IMG[b.img],x:-b.d/2,y:-b.d/2,width:b.d,height:b.d},sp);
+  const lab=el('text',{class:'lab'},labs);lab.textContent=b.name;
+  return Object.assign({},b,{i,g,rings,sp,lab,h:0,lo:0,x:b.c[0],y:b.c[1],side:mob?b.m:b.side});});
+ const sc={svg,mob,B,r1,r2,orbit,cometB,cometT,vis:true,locked:null,resume:null,pos:.001,shown:[0,0],lastSeg:-1};
+ B.forEach((b,oi)=>{const on=()=>{clearTimeout(sc.resume);sc.locked=oi;},off=()=>{clearTimeout(sc.resume);sc.resume=setTimeout(()=>{sc.locked=null;},1200);};
+  b.g.addEventListener('mouseenter',on);b.g.addEventListener('mouseleave',off);b.g.addEventListener('focus',on);b.g.addEventListener('blur',off);
+  b.g.addEventListener('click',()=>{sc.locked===oi?off():on();});});
+ return sc;});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const sc=scenes.find(q=>q.svg===e.target);if(sc)sc.vis=e.isIntersecting;}));
+scenes.forEach(sc=>io.observe(sc.svg));
+const LAP=13,TAIL=.13;
+let T=0,last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!still)T+=dt;
+ for(const sc of scenes){const cw=sc.svg.clientWidth;if(!sc.vis||!cw)continue;
+  const fs=sc.mob?14*640/cw:20;
+  for(const b of sc.B){const p=b.i*1.37;b.x=b.c[0]+(still?0:Math.cos(T*.9+p)*b.a*.45);b.y=b.c[1]+(still?0:Math.sin(T*1.25+p)*b.a);}
+  sc.orbit.setAttribute('stroke-dashoffset',(still?0:-T*8).toFixed(1));
+  if(still)sc.pos=0;else if(sc.locked===null)sc.pos+=dt/LAP;
+  else{const tgt=segF[sc.locked],dd=((tgt-sc.pos)%1+1.5)%1-.5;sc.pos+=dd*Math.min(1,dt*4);}
+  const pf=((sc.pos%1)+1)%1;let seg=N-1;for(let j=0;j<N;j++)if(pf>=segF[j])seg=j;
+  if(seg!==sc.lastSeg){sc.shown[seg]=1;sc.lastSeg=seg;}
+  const segEnd=seg===N-1?1:segF[seg+1],tt=Math.max(0,Math.min(1,((pf-segF[seg])/(segEnd-segF[seg]))/.12));
+  const actB=sc.B[seg],prvB=sc.B[(seg-1+N)%N],col=mix(prvB.col,actB.col,tt*tt*(3-2*tt));
+  let dB='',dT='',pb=null,pt=null;
+  for(let k=0;k<=36;k++){const q=at(pf-TAIL+TAIL*k/36),s=q[0].toFixed(1)+' '+q[1].toFixed(1);
+   if(q[2]){dT+=(pt?'L':'M')+s;pt=1;pb=null;}else{dB+=(pb?'L':'M')+s;pb=1;pt=null;}}
+  sc.cometB.setAttribute('d',dB||'M0 0');sc.cometT.setAttribute('d',dT||'M0 0');
+  for(const c of [sc.cometB,sc.cometT]){c.setAttribute('stroke',col);c.setAttribute('stroke-opacity',still?0:.9);}
+  for(const b of sc.B){
+   const kz=sc.mob&&b.img?Math.max(1,64*640/cw/b.d):1,dz=b.d*kz;
+   b.h+=((b.i===seg?1:0)-b.h)*Math.min(1,dt*3);
+   b.g.setAttribute('transform',`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) scale(${(1+.06*b.h*(b.img?1:0)).toFixed(4)})`);
+   b.sp.setAttribute('transform',`scale(${kz.toFixed(3)}) rotate(${((b.i%2?-1:1)*360*T/(44+b.i*5)).toFixed(2)})`);
+   b.rings.forEach((r,j)=>{const q=((T*.45+j/3)%1);r.setAttribute('r',(dz/2*(1+.6*q)).toFixed(1));r.setAttribute('opacity',(b.h*.5*(1-q)).toFixed(3));});
+   const want=still?1:(b.i===seg?1:(sc.shown[b.i]?.55:0));b.lo+=(want-b.lo)*Math.min(1,dt*3);
+   const Rr=dz/2,bx=b.c[0],by=b.c[1];let lx,ly,an;
+   if(b.side==='te'){lx=bx+Rr*.2;ly=by-Rr-fs*.7;an='end';}else if(b.side==='b'){lx=bx;ly=by+Rr+fs*1.1;an='middle';}else if(b.side==='t'){lx=bx;ly=by-Rr-fs*.7;an='middle';}else if(b.side==='l'){lx=bx-Rr-fs*.9;ly=by+fs*.35;an='end';}else{lx=bx+Rr+fs*.9;ly=by+fs*.35;an='start';}
+   b.lab.style.fontSize=fs.toFixed(1)+'px';b.lab.style.opacity=b.lo.toFixed(3);b.lab.setAttribute('x',lx.toFixed(1));b.lab.setAttribute('y',ly.toFixed(1));b.lab.setAttribute('text-anchor',an);}
+  if(sc.src!==actB){sc.src=actB;sc.wt=0;}sc.wt=(sc.wt||0)+dt;
+  {const S=sc.src,SP=110,GAP=130,NR=8;
+   for(let j=0;j<NR;j++){const r=(sc.wt*SP+j*GAP)%(NR*GAP),life=r/(NR*GAP),op=still?0:Math.min(1,sc.wt*1.2)*Math.sin(Math.PI*Math.min(1,life*1.15))*(1-life*.55);
+    for(const [arr,o] of [[sc.r1,1],[sc.r2,.75]]){const c=arr[j];c.setAttribute('cx',S.x.toFixed(1));c.setAttribute('cy',S.y.toFixed(1));c.setAttribute('r',Math.max(1,r).toFixed(1));c.setAttribute('stroke',S.col);c.setAttribute('stroke-opacity',(op*o).toFixed(3));}}}}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+}
 </script>
 </body></html>
