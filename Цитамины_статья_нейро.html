@@ -498,6 +498,9 @@ ul{list-style:none;padding:0}
 /* шапка десктоп без стрелок: поля кнопок ровные, как в Figma */
 .nav .btn-buy.txt{padding:16px 20px}
 .nav .nav__in>.more{padding:8px 14px}
+
+/* шапка десктоп по сетке 1136: поля пунктов меню 14, у активного 12 */
+@media (min-width:1301px){.nav__links .pill{padding:14px 14px}.nav__links .pill.is-active{padding:14px 12px}}
 </style></head>
 <body><div class="page"><i class="glow" style="width:800px;height:800px;left:-300px;top:1500px;background:rgba(238,189,128,.35)"></i><i class="glow" style="width:900px;height:900px;right:-400px;top:4200px;background:rgba(248,191,185,.3)"></i><div class="content">
 <header class="nav"><div class="nav__in">
