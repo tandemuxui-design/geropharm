@@ -520,9 +520,9 @@ ul{list-style:none;padding:0}
 .chips .swipe{margin:0 24px}
 @media (max-width:599px){.swipe.is-on{display:flex}}
 
-/* аптеки по правилам ДС (компонент «Блок покупки — препарат»): десктоп — 3 в ряд, два ряда; планшет — 6 в ряд; мобилка — 2 в ряд, без ленты и подсказки */
+/* аптеки по правилам ДС (компонент «Блок покупки — препарат»): десктоп — 3 в ряд, два ряда; планшет — 3 в ряд, два ряда; мобилка — 2 в ряд, без ленты и подсказки */
 .strip--all .strip__track,.strip--all.strip--row .strip__track{display:grid;grid-template-columns:repeat(3,232px);gap:12px;width:auto;max-width:none}
-@media (max-width:1023px){.strip--all .strip__track,.strip--all.strip--row .strip__track{grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.strip--all .store{padding:12px}.strip--all .store img{max-width:100%;height:auto;max-height:24px}}
+@media (max-width:1023px){.strip--all .strip__track,.strip--all.strip--row .strip__track{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.strip--all .store{padding:12px}.strip--all .store img{max-width:100%;height:auto;max-height:24px}}
 @media (max-width:599px){
 .strip--all{overflow:visible}
 .strip--all .strip__track,.strip--all.strip--row .strip__track{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
