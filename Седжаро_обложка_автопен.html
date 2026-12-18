@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sejaro автопен — обложка</title>
+<meta name="claude:search" content="Анимированная обложка первого экрана для автопена Sejaro: ручка в разборе на тёмном фоне, по металлу проходит блик, оранжевые кольца мягко пульсируют. Подписи Форма, Механизм, Уникальный дизайн и Детали загораются по очереди, когда блик проходит над деталью. Внизу стеклянная кнопка «Уже в продаже» с логотипом аптеки. Hero-баннер, анимированный первый экран лендинга.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --orange:#ff6b0c;
+    --light:#f5f5f5;
+    --cycle:7s;      /* длительность одного прохода блика с паузой */
+    --start:2.2s;    /* когда начинается цикл после появления */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#05070b;color:var(--light);font-family:Inter,system-ui,sans-serif}
+
+  /* ---------- Сцена: десктоп 1:1 с макетом 1435×793 ---------- */
+  .hero{position:relative;width:100%;aspect-ratio:1435/793;container-type:inline-size;overflow:hidden;background:#05070b}
+  .visual{position:absolute;inset:0;overflow:hidden}
+  .art{position:absolute;left:0;top:0;width:100%;aspect-ratio:1435/793}
+  .art>*{position:absolute;inset:0}
+  .bg{width:100%;height:100%;display:block;object-fit:cover;opacity:0;animation:fadeIn 1.2s ease-out .1s forwards}
+
+  /* блик по металлу */
+  .glint{
+    -webkit-mask:url(img/sejaro_autopen/mask-metal.png) 0 0/100% 100% no-repeat;mask:url(img/sejaro_autopen/mask-metal.png) 0 0/100% 100% no-repeat;
+    mix-blend-mode:screen;overflow:hidden;opacity:.85
+  }
+  .glint::before{
+    content:"";position:absolute;top:-10%;bottom:-10%;width:22%;left:0;
+    background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.0) 25%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 75%,transparent 100%);
+    transform:translateX(-120%) skewX(-12deg);
+    animation:sweep var(--cycle) linear var(--start) infinite;
+  }
+  /* оранжевые кольца и акценты «дышат» */
+  .glow{
+    background:url(img/sejaro_autopen/bg.jpg) 0 0/100% 100% no-repeat;
+    -webkit-mask:url(img/sejaro_autopen/mask-orange.png) 0 0/100% 100% no-repeat;mask:url(img/sejaro_autopen/mask-orange.png) 0 0/100% 100% no-repeat;
+    mix-blend-mode:screen;filter:brightness(1.5) saturate(1.15);opacity:0;
+    animation:breathe 3.5s ease-in-out var(--start) infinite
+  }
+  /* мерцание отражения на «полу» */
+  .shimmer{
+    background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.55) 8%,transparent 16%,transparent 30%,rgba(255,190,140,.45) 38%,transparent 46%) 0 0/200% 100%;
+    -webkit-mask-image:url(img/sejaro_autopen/mask-metal.png),url(img/sejaro_autopen/mask-orange.png);-webkit-mask-size:100% 100%;
+    mask-image:url(img/sejaro_autopen/mask-metal.png),url(img/sejaro_autopen/mask-orange.png);mask-size:100% 100%;
+    clip-path:inset(64% 0 0 0);
+    mix-blend-mode:screen;opacity:.35;
+    animation:drift 9s linear var(--start) infinite
+  }
+
+  .laser{width:100%;height:100%;display:block;mix-blend-mode:screen;pointer-events:none}
+
+  /* ---------- Текст ---------- */
+  .copy{position:absolute;left:0;right:0;top:6.69cqw;text-align:center;pointer-events:none}
+  .kicker{font-weight:600;font-size:3.345cqw;line-height:4.878cqw;letter-spacing:-.03em;text-transform:uppercase;color:var(--orange)}
+  .title{margin-top:.906cqw;font-weight:500;font-size:3.345cqw;line-height:4.878cqw;letter-spacing:-.03em;color:var(--light)}
+  .kicker,.title{opacity:0;transform:translateY(12px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .kicker{animation-delay:.35s}.title{animation-delay:.55s}
+
+  /* ---------- Подписи ---------- */
+  .callouts{list-style:none}
+  .co{position:absolute;top:20.49cqw;width:16.17cqw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.557cqw;text-align:center}
+  .co:nth-child(1){left:18.48%}.co:nth-child(2){left:42.23%}.co:nth-child(3){left:66.62%}.co:nth-child(4){left:89.27%}
+  .co-head{display:flex;gap:.697cqw;font-weight:600;font-size:1.115cqw;line-height:1.394cqw}
+  .co-num{color:var(--orange)}
+  .co-name{text-transform:uppercase;color:var(--light)}
+  .co-desc{font-size:.906cqw;line-height:1.254cqw;color:rgba(245,245,245,.7)}
+  .co-line{width:1px;height:1.672cqw;background:rgba(255,255,255,.4);transform-origin:top}
+  /* появление каскадом */
+  .co{opacity:0;animation:coIn .7s ease-out forwards}
+  .co:nth-child(1){animation-delay:1.0s}.co:nth-child(2){animation-delay:1.15s}.co:nth-child(3){animation-delay:1.3s}.co:nth-child(4){animation-delay:1.45s}
+  /* подсветка подписи, когда блик проходит над её деталью */
+  .co-head,.co-desc,.co-line{opacity:.55}
+  .co .co-head,.co .co-desc,.co .co-line{animation:pulse var(--cycle) ease-out infinite;animation-delay:var(--d)}
+  .co:nth-child(1){--d:calc(var(--start) + .62s)}
+  .co:nth-child(2){--d:calc(var(--start) + 1.09s)}
+  .co:nth-child(3){--d:calc(var(--start) + 1.58s)}
+  .co:nth-child(4){--d:calc(var(--start) + 2.03s)}
+
+  /* ---------- Стеклянная кнопка ---------- */
+  .cta{position:absolute;top:42.09cqw;left:50%;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:1.43cqw;padding:.893cqw 2.5cqw;border-radius:999px;
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+    box-shadow:inset 0 2px 6px rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.35);
+    color:#fff;text-decoration:none;font-weight:600;font-size:1.608cqw;line-height:2.144cqw;white-space:nowrap;
+    opacity:0;animation:ctaIn .8s ease-out 1.8s forwards;transition:background .25s ease}
+  .cta::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+    background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.12) 50%,rgba(255,255,255,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+  .cta:hover{background:rgba(255,255,255,.2)}
+  .cta img{width:11.43cqw;height:auto;display:block}
+
+  /* ---------- Анимации ---------- */
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes coIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+  @keyframes ctaIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  @keyframes sweep{
+    0%{transform:translateX(-120%) skewX(-12deg)}
+    40%{transform:translateX(520%) skewX(-12deg)}
+    100%{transform:translateX(520%) skewX(-12deg)}
+  }
+  @keyframes breathe{0%,100%{opacity:0}50%{opacity:.75}}
+  @keyframes drift{from{background-position:0 0}to{background-position:-200% 0}}
+  @keyframes pulse{
+    0%{opacity:.55}
+    3%{opacity:1}
+    13%{opacity:1}
+    26%,100%{opacity:.55}
+  }
+  .co-line{animation-name:pulseLine!important}
+  @keyframes pulseLine{0%{opacity:.5;transform:scaleY(.6)}3%{opacity:1;transform:scaleY(1)}13%{opacity:1;transform:scaleY(1)}26%,100%{opacity:.5;transform:scaleY(1)}}
+
+  /* ---------- Мобайл ---------- */
+  @media (max-width:720px){
+    .hero{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:40px 20px 48px;container-type:normal}
+    .copy{position:static;order:1}
+    .kicker,.title{font-size:26px;line-height:32px}
+    .title{margin-top:4px}
+    .visual{position:relative;order:2;width:calc(100% + 40px);margin:16px -20px 0;aspect-ratio:2.4}
+    .art{top:50%;transform:translateY(-54%)}
+    .callouts{order:3;position:static;display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;width:100%;margin-top:8px}
+    .co{position:static;transform:none;width:auto;gap:4px;align-items:flex-start;text-align:left}
+    .co-head{gap:8px;font-size:14px;line-height:18px}
+    .co-desc{font-size:13px;line-height:18px}
+    .co-line{display:none}
+    .co-desc br{display:none}
+    .cta{position:static;order:4;transform:none;margin-top:32px;gap:14px;padding:12px 24px;font-size:16px;line-height:22px}
+    .cta img{width:96px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before{animation:none!important}
+    .bg,.kicker,.title,.co,.cta{opacity:1;transform:none}
+    .cta{transform:translateX(-50%)}
+    .co-head,.co-desc,.co-line{opacity:1}
+  }
+  @media (prefers-reduced-motion:reduce) and (max-width:720px){.cta{transform:none}}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="Sejaro автопен">
+  <div class="visual" aria-hidden="true">
+    <div class="art">
+      <img class="bg" src="img/sejaro_autopen/bg.jpg" alt="">
+      <div class="glow"></div>
+      <div class="shimmer"></div>
+      <div class="glint"></div>
+      <canvas class="laser"></canvas>
+    </div>
+  </div>
+
+  <div class="copy">
+    <h1 class="kicker">Sejaro автопен —</h1>
+    <p class="title">сверхновая бьюти-ручка для&nbsp;похудения</p>
+  </div>
+
+  <ul class="callouts">
+    <li class="co">
+      <div class="co-head"><span class="co-num">01</span><span class="co-name">Форма</span></div>
+      <p class="co-desc">Эргономичная архитектура и&nbsp;внешний облик</p>
+      <span class="co-line"></span>
+    </li>
+    <li class="co">
+      <div class="co-head"><span class="co-num">02</span><span class="co-name">Механизм</span></div>
+      <p class="co-desc">Высокоточный набор дозы и&nbsp;надежная работа кнопки</p>
+      <span class="co-line"></span>
+    </li>
+    <li class="co">
+      <div class="co-head"><span class="co-num">03</span><span class="co-name">Уникальный дизайн</span></div>
+      <p class="co-desc">Разработан совместно<br>с&nbsp;Ярославом Рассадиным</p>
+      <span class="co-line"></span>
+    </li>
+    <li class="co">
+      <div class="co-head"><span class="co-num">04</span><span class="co-name">Детали</span></div>
+      <p class="co-desc">Современные инженерные решения элементов</p>
+      <span class="co-line"></span>
+    </li>
+  </ul>
+
+  <a class="cta" href="#" aria-label="Уже в продаже в аптеке Польза">
+    <span>Уже в&nbsp;продаже</span>
+    <img src="img/sejaro_autopen/polza.png" alt="polza.ru">
+  </a>
+</section>
+<script>
+{
+  const cv=document.querySelector('.laser'), cx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const START=2.2, CYCLE=7, SWEEP=2.8, FLOOR=.664; // пол под ручкой, доля высоты картинки
+  let W=0,H=0,dpr=1; const sparks=[];
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  const ro=new ResizeObserver(size); ro.observe(cv); size();
+  let last=performance.now();
+  const frame=now=>{
+    const dt=Math.min((now-last)/1000,.05); last=now;
+    cx.clearRect(0,0,W,H);
+    const t=now/1000-START;
+    if(t>0){
+      const c=t%CYCLE;
+      const y=H*FLOOR;
+      if(c<SWEEP+1.2){
+        const k=Math.min(c/SWEEP,1);
+        const x=W*(-.154+1.408*k);           // та же скорость, что у блика по металлу
+        const fade=c<SWEEP?1:1-(c-SWEEP)/1.2; // после прохода след остывает
+        const tail=W*.32;
+        cx.globalCompositeOperation='lighter';
+        // остывающий след: белый у головы → оранжевый → гаснет
+        let g=cx.createLinearGradient(x-tail,0,x,0);
+        g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(.6,`rgba(255,110,20,${.55*fade})`);
+        g.addColorStop(.92,`rgba(255,200,150,${.9*fade})`);g.addColorStop(1,`rgba(255,255,255,${fade})`);
+        cx.fillStyle=g;cx.fillRect(x-tail,y-1.2,tail,2.4);
+        // мягкое свечение вокруг следа
+        g=cx.createLinearGradient(x-tail,0,x,0);
+        g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(1,`rgba(255,120,30,${.35*fade})`);
+        cx.fillStyle=g;cx.fillRect(x-tail,y-H*.012,tail,H*.024);
+        if(c<SWEEP){
+          // яркая головка
+          let r=cx.createRadialGradient(x,y,0,x,y,W*.05);
+          r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.12,'rgba(255,220,180,.8)');r.addColorStop(.45,'rgba(255,110,20,.3)');r.addColorStop(1,'rgba(255,90,10,0)');
+          cx.fillStyle=r;cx.beginPath();cx.ellipse(x,y,W*.05,H*.03,0,0,7);cx.fill();
+          // засвет отражения на полу и низа ручки
+          r=cx.createRadialGradient(x,y,0,x,y,W*.11);
+          r.addColorStop(0,'rgba(255,160,90,.32)');r.addColorStop(1,'rgba(255,120,40,0)');
+          cx.fillStyle=r;cx.beginPath();cx.ellipse(x,y+H*.04,W*.11,H*.11,0,0,7);cx.fill();
+          // искры
+          if(x>0&&x<W) for(let i=0;i<3;i++) sparks.push({x,y,vx:(-.2-Math.random()*.8)*W*.25,vy:(-Math.random()*.6-.1)*H*.6,l:.35+Math.random()*.45,a:0});
+        }
+      }
+    }
+    // искры: летят назад от головки и падают на пол
+    cx.globalCompositeOperation='lighter';
+    for(let i=sparks.length-1;i>=0;i--){
+      const p=sparks[i]; p.a+=dt; if(p.a>p.l){sparks.splice(i,1);continue}
+      p.vy+=H*1.6*dt; const ox=p.x,oy=p.y; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(p.y>H*FLOOR){p.y=H*FLOOR;p.vy*=-.35}
+      const f=1-p.a/p.l;
+      cx.strokeStyle=`rgba(255,${150+90*f|0},${60+120*f|0},${f})`;cx.lineWidth=1.2;
+      cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x,p.y);cx.stroke();
+    }
+    cx.globalCompositeOperation='source-over';
+    requestAnimationFrame(frame);
+  };
+  if(!reduce) requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
