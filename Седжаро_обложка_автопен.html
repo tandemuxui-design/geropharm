@@ -13,7 +13,7 @@
   :root{
     --orange:#ff6b0c;
     --light:#f5f5f5;
-    --cycle:7s;      /* длительность одного прохода блика с паузой */
+    --cycle:10s;      /* длительность одного прохода блика с паузой */
     --start:2.2s;    /* когда начинается цикл после появления */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -45,13 +45,13 @@
     .hdr-menu .btn{align-self:flex-start;margin-top:8px;height:44px}}
   @media (max-width:640px){.hdr{height:64px;padding:0 20px}.hdr-logo img{width:86px;height:25px}.hdr-cta .btn{height:40px;padding:0 16px;font-size:15px}.hdr-burger{margin-left:8px}.hdr-menu{padding:8px 20px 20px}}
 
-  /* ---------- Сцена: десктоп 1:1 с макетом 1435×793 ---------- */
+  /* ---------- Сцена: десктоп 1:1 с макетом 1440×793 ---------- */
   /* сцена срезана по низу кнопки + 40 и вписана в высоту экрана под шапкой */
   .stage{background:linear-gradient(90deg,#04050a,#030817)}
-  .hero{position:relative;width:min(100%,calc((100svh - 86px) * 1435 / 735));margin:0 auto;aspect-ratio:1435/735;container-type:inline-size;overflow:hidden;background:#05070b}
+  .hero{position:relative;width:min(100%,calc((100svh - 86px) * 1440 / 752));margin:0 auto;aspect-ratio:1440/752;container-type:inline-size;overflow:hidden;background:#05070b}
   .visual{-webkit-mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
   .visual{position:absolute;inset:0;overflow:hidden}
-  .art{position:absolute;left:0;top:0;width:100%;aspect-ratio:1435/793}
+  .art{position:absolute;left:0;top:0;width:100%;aspect-ratio:1440/793}
   .art>*{position:absolute;inset:0}
   .bg{width:100%;height:100%;display:block;object-fit:cover;opacity:0;animation:fadeIn 1.2s ease-out .1s forwards}
 
@@ -66,66 +66,51 @@
     transform:translateX(-120%) skewX(-12deg);
     animation:sweep var(--cycle) linear var(--start) infinite;
   }
-  /* оранжевые кольца и акценты «дышат» */
-  .glow{
-    background:url(img/sejaro_autopen/bg.jpg) 0 0/100% 100% no-repeat;
-    -webkit-mask:url(img/sejaro_autopen/mask-orange.png) 0 0/100% 100% no-repeat;mask:url(img/sejaro_autopen/mask-orange.png) 0 0/100% 100% no-repeat;
-    mix-blend-mode:screen;filter:brightness(1.5) saturate(1.15);opacity:0;
-    animation:breathe 3.5s ease-in-out var(--start) infinite
-  }
-  /* мерцание отражения на «полу» */
-  .shimmer{
-    background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.55) 8%,transparent 16%,transparent 30%,rgba(255,190,140,.45) 38%,transparent 46%) 0 0/200% 100%;
-    -webkit-mask-image:url(img/sejaro_autopen/mask-metal.png),url(img/sejaro_autopen/mask-orange.png);-webkit-mask-size:100% 100%;
-    mask-image:url(img/sejaro_autopen/mask-metal.png),url(img/sejaro_autopen/mask-orange.png);mask-size:100% 100%;
-    clip-path:inset(64% 0 0 0);
-    mix-blend-mode:screen;opacity:.35;
-    animation:drift 9s linear var(--start) infinite
-  }
 
   .laser{width:100%;height:100%;display:block;mix-blend-mode:screen;pointer-events:none}
 
   /* ---------- Текст ---------- */
-  .copy{position:absolute;left:0;right:0;top:5.02cqw;text-align:center;pointer-events:none}
-  .kicker{font-weight:600;font-size:3.345cqw;line-height:4.878cqw;letter-spacing:-.03em;text-transform:uppercase;color:var(--orange)}
-  .title{margin-top:.906cqw;font-weight:500;font-size:3.345cqw;line-height:4.878cqw;letter-spacing:-.03em;color:var(--light)}
-  .kicker,.title{opacity:0;transform:translateY(12px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-  .kicker{animation-delay:.35s}.title{animation-delay:.55s}
+  .copy{position:absolute;left:0;right:0;top:6.667cqw;text-align:center;pointer-events:none}
+  .kicker{font-weight:600;font-size:3.333cqw;line-height:4.861cqw;letter-spacing:-.03em;text-transform:uppercase;color:var(--orange)}
+  .title{margin-top:0;font-weight:500;font-size:3.333cqw;line-height:4.861cqw;letter-spacing:-.03em;color:var(--light)}
+  .tag{margin-top:-1.042cqw;font-weight:500;font-size:2.222cqw;line-height:4.861cqw;letter-spacing:-.03em;color:rgba(245,245,245,.28)}
+  .kicker,.title,.tag{opacity:0;transform:translateY(12px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .kicker{animation-delay:.35s}.title{animation-delay:.55s}.tag{animation-delay:.75s}
 
   /* ---------- Подписи ---------- */
   .callouts{list-style:none}
-  .co{position:absolute;top:20.49cqw;width:16.17cqw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.557cqw;text-align:center}
-  .co:nth-child(1){left:18.48%}.co:nth-child(2){left:42.23%}.co:nth-child(3){left:66.62%}.co:nth-child(4){left:89.27%}
-  .co-head{display:flex;gap:.697cqw;font-weight:600;font-size:1.115cqw;line-height:1.394cqw}
+  .co{position:absolute;top:24.028cqw;width:16.111cqw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.556cqw;text-align:center}
+  .co:nth-child(1){left:18.44%}.co:nth-child(2){left:42.12%}.co:nth-child(3){left:66.42%}.co:nth-child(4){left:88.99%}
+  .co-head{display:flex;gap:.694cqw;font-weight:600;font-size:1.111cqw;line-height:1.389cqw}
   .co-num{color:var(--orange)}
   .co-name{text-transform:uppercase;color:var(--light)}
-  .co-desc{font-size:.906cqw;line-height:1.254cqw;color:rgba(245,245,245,.7)}
-  .co-line{width:1px;height:1.672cqw;background:rgba(255,255,255,.4);transform-origin:top}
+  .co-desc{font-size:.903cqw;line-height:1.25cqw;color:rgba(245,245,245,.7)}
+  .co-line{width:1px;height:1.667cqw;background:rgba(255,255,255,.4);transform-origin:top}
   /* появление каскадом */
   .co{opacity:0;animation:coIn .7s ease-out forwards}
   .co:nth-child(1){animation-delay:1.0s}.co:nth-child(2){animation-delay:1.15s}.co:nth-child(3){animation-delay:1.3s}.co:nth-child(4){animation-delay:1.45s}
   /* подсветка подписи, когда блик проходит над её деталью */
   .co-head,.co-desc,.co-line{opacity:.55}
   .co .co-head,.co .co-desc,.co .co-line{animation:pulse var(--cycle) ease-out infinite;animation-delay:var(--d)}
-  .co:nth-child(1){--d:calc(var(--start) + .62s)}
-  .co:nth-child(2){--d:calc(var(--start) + 1.09s)}
-  .co:nth-child(3){--d:calc(var(--start) + 1.58s)}
-  .co:nth-child(4){--d:calc(var(--start) + 2.03s)}
+  .co:nth-child(1){--d:calc(var(--start) + .64s)}
+  .co:nth-child(2){--d:calc(var(--start) + 1.11s)}
+  .co:nth-child(3){--d:calc(var(--start) + 1.6s)}
+  .co:nth-child(4){--d:calc(var(--start) + 2.05s)}
 
   /* ---------- Стеклянная кнопка ---------- */
-  .cta{position:absolute;top:42.09cqw;left:50%;transform:translateX(-50%);
-    display:inline-flex;align-items:center;gap:1.43cqw;padding:.893cqw 2.5cqw;border-radius:999px;
+  .cta{position:absolute;top:43.125cqw;left:50%;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:1.424cqw;padding:.89cqw 2.492cqw;border-radius:999px;
     background:rgba(255,255,255,.12);
     -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
     box-shadow:inset 0 2px 6px rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.35);
-    color:#fff;text-decoration:none;font-weight:600;font-size:1.608cqw;line-height:2.144cqw;white-space:nowrap;
+    color:#fff;text-decoration:none;font-weight:600;font-size:1.602cqw;line-height:2.136cqw;white-space:nowrap;
     opacity:0;animation:ctaIn .8s ease-out 1.8s forwards;transition:background .25s ease}
   .cta::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
     background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.12) 50%,rgba(255,255,255,.4));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
     mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
   .cta:hover{background:rgba(255,255,255,.2)}
-  .cta img{width:11.43cqw;height:auto;display:block}
+  .cta img{width:11.389cqw;height:auto;display:block}
 
   /* ---------- Анимации ---------- */
   @keyframes fadeIn{to{opacity:1}}
@@ -134,11 +119,9 @@
   @keyframes ctaIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
   @keyframes sweep{
     0%{transform:translateX(-120%) skewX(-12deg)}
-    40%{transform:translateX(520%) skewX(-12deg)}
+    28%{transform:translateX(520%) skewX(-12deg)}
     100%{transform:translateX(520%) skewX(-12deg)}
   }
-  @keyframes breathe{0%,100%{opacity:0}50%{opacity:.75}}
-  @keyframes drift{from{background-position:0 0}to{background-position:-200% 0}}
   @keyframes pulse{
     0%{opacity:.55}
     3%{opacity:1}
@@ -154,8 +137,9 @@
     .copy{position:static;order:1}
     .kicker,.title{font-size:36px;line-height:44px}
     .title{margin-top:4px}
+    .tag{margin-top:6px;font-size:22px;line-height:30px}
     .visual{position:relative;order:2;width:calc(100% + 80px);margin:24px -40px 0;aspect-ratio:2.6}
-    .art{top:50%;transform:translateY(-55%)}
+    .art{top:50%;transform:translateY(-64%)}
     .callouts{order:3;position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%;margin-top:4px}
     .co{position:static;transform:none;width:auto;gap:6px;align-items:flex-start;text-align:left}
     .co-head{gap:8px;font-size:14px;line-height:18px}
@@ -170,9 +154,10 @@
     .hero{--L:min(520px,62svh);display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:8px;padding:36px 20px 44px;justify-items:stretch}
     .copy{grid-column:1/-1;text-align:center}
     .kicker,.title{font-size:26px;line-height:32px}
+    .tag{font-size:17px;line-height:24px}
     .visual{grid-column:1;grid-row:2;order:0;width:auto;height:calc(var(--L) + 40px);aspect-ratio:auto;margin:24px 0 0 -20px;
       -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent)}
-    .art{left:50%;top:50%;width:calc(var(--L) / .88);transform:translate(-50%,-50%) rotate(90deg) translateY(-7.5%)}
+    .art{left:50%;top:50%;width:calc(var(--L) / .88);transform:translate(-50%,-50%) rotate(90deg) translateY(-14%)}
     .callouts{grid-column:2;grid-row:2;order:0;display:block;position:relative;height:calc(var(--L) + 40px);margin:24px 0 0}
     .co{position:absolute;left:0;right:0;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:start}
     .co:nth-child(1){left:0;top:calc(20px + var(--L) * .142 - 9px)}
@@ -186,7 +171,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before{animation:none!important}
-    .bg,.kicker,.title,.co,.cta{opacity:1;transform:none}
+    .bg,.kicker,.title,.tag,.co,.cta{opacity:1;transform:none}
     .cta{transform:translateX(-50%)}
     .co-head,.co-desc,.co-line{opacity:1}
   }
@@ -220,8 +205,6 @@
   <div class="visual" aria-hidden="true">
     <div class="art">
       <img class="bg" src="img/sejaro_autopen/bg.jpg" alt="">
-      <div class="glow"></div>
-      <div class="shimmer"></div>
       <div class="glint"></div>
       <canvas class="laser"></canvas>
     </div>
@@ -230,6 +213,7 @@
   <div class="copy">
     <h1 class="kicker">Sejaro автопен —</h1>
     <p class="title">сверхновая бьюти-ручка для&nbsp;похудения</p>
+    <p class="tag">новый облик знакомого решения</p>
   </div>
 
   <ul class="callouts">
@@ -270,7 +254,7 @@
 {
   const cv=document.querySelector('.laser'), cx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const START=2.2, CYCLE=7, SWEEP=2.8, FLOOR=.664; // пол под ручкой, доля высоты картинки
+  const START=2.2, CYCLE=10, SWEEP=2.8, FLOOR=.7316; // пол под ручкой, доля высоты картинки
   let W=0,H=0,dpr=1; const sparks=[];
   const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
   const ro=new ResizeObserver(size); ro.observe(cv); size();
@@ -285,10 +269,10 @@
       if(c<SWEEP+1.2){
         const k=Math.min(c/SWEEP,1);
         const xr=W*(-.154+1.408*k);          // та же скорость, что у блика по металлу
-        const X0=W*.074, X1=W*.92;            // начало и конец ручки
+        const X0=W*.0653, X1=W*.9286;            // начало и конец ручки
         if(xr<X0){requestAnimationFrame(frame);return}
         const x=Math.min(xr,X1);
-        const tEnd=SWEEP*(.92+.154)/1.408;    // момент, когда свет дошёл до конца ручки
+        const tEnd=SWEEP*(.9286+.154)/1.408;    // момент, когда свет дошёл до конца ручки
         const fade=c<tEnd?1:Math.max(0,1-(c-tEnd)/1.2); // дальше след остывает
         const tail=Math.min(W*.32,x-X0);
         cx.globalCompositeOperation='lighter';
@@ -313,8 +297,6 @@
           const rg=cx.createRadialGradient(0,0,0,0,0,W*.12);
           rg.addColorStop(0,'rgba(255,160,90,.26)');rg.addColorStop(.5,'rgba(255,130,50,.08)');rg.addColorStop(1,'rgba(255,120,40,0)');
           cx.fillStyle=rg;cx.fillRect(-W*.12,-W*.12,W*.24,W*.24);cx.restore();
-          // искры
-          if(x>0&&x<W) for(let i=0;i<3;i++) sparks.push({x,y,vx:(-.2-Math.random()*.8)*W*.25,vy:(-Math.random()*.6-.1)*H*.6,l:.35+Math.random()*.45,a:0});
         }
       }
     }
