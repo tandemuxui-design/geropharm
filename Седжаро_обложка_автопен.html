@@ -149,24 +149,14 @@
     .cta{position:static;order:4;transform:none;margin-top:40px;gap:16px;padding:12px 28px;font-size:18px;line-height:24px}
     .cta img{width:110px}
   }
-  /* ---------- Мобайл: ручка вертикально, подписи справа от деталей ---------- */
+  /* ---------- Мобайл: ручка горизонтально, подписи 2×2 под ней (до макета) ---------- */
   @media (max-width:640px){
-    .hero{--L:min(520px,62svh);display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:8px;padding:36px 20px 44px;justify-items:stretch}
-    .copy{grid-column:1/-1;text-align:center}
+    .hero{padding:36px 20px 44px}
     .kicker,.title{font-size:26px;line-height:32px}
-    .tag{font-size:17px;line-height:24px}
-    .visual{grid-column:1;grid-row:2;order:0;width:auto;height:calc(var(--L) + 40px);aspect-ratio:auto;margin:24px 0 0 -20px;
-      -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent)}
-    .art{left:50%;top:50%;width:calc(var(--L) / .88);transform:translate(-50%,-50%) rotate(90deg) translateY(-14%)}
-    .callouts{grid-column:2;grid-row:2;order:0;display:block;position:relative;height:calc(var(--L) + 40px);margin:24px 0 0}
-    .co{position:absolute;left:0;right:0;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:start}
-    .co:nth-child(1){left:0;top:calc(20px + var(--L) * .142 - 9px)}
-    .co:nth-child(2){left:0;top:calc(20px + var(--L) * .411 - 9px)}
-    .co:nth-child(3){left:0;top:calc(20px + var(--L) * .689 - 9px)}
-    .co:nth-child(4){left:0;top:calc(20px + var(--L) * .947 - 9px)}
-    .co-head,.co-desc{grid-column:2}
-    .co-line{display:block;grid-column:1;grid-row:1;align-self:center;width:24px;height:1px}
-    .cta{grid-column:1/-1;justify-self:center;margin-top:48px;font-size:16px;line-height:22px;padding:12px 24px;gap:14px}
+    .tag{font-size:19px;line-height:26px;margin-top:7px;color:rgba(245,245,245,.55)}
+    .visual{width:calc(100% + 40px);margin:9px -20px 0;aspect-ratio:2.2}
+    .callouts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 15px;margin-top:9px}
+    .cta{margin-top:32px;font-size:16px;line-height:22px;padding:12px 24px;gap:14px}
     .cta img{width:96px}
   }
   @media (prefers-reduced-motion:reduce){
