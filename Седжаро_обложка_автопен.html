@@ -34,8 +34,16 @@
   .btn-line{border:1.5px solid var(--orange);color:var(--orange)}
   .btn-line:hover{background:var(--orange);color:#fff}
   @media (max-width:1180px){.hdr{padding:0 40px}.hdr-logo{flex:0 0 auto;margin-right:40px}}
-  @media (max-width:960px){.hdr-nav{display:none}}
-  @media (max-width:720px){.hdr{height:64px;padding:0 20px}.hdr-logo img{width:86px;height:25px}.btn{height:40px;padding:0 16px;font-size:15px}.hdr-cta{gap:10px}.btn-line{display:none}}
+  .hdr-burger{display:none;width:44px;height:44px;margin-left:16px;border:0;background:none;cursor:pointer;align-items:center;justify-content:center}
+  .hdr-burger span{display:block;width:24px;height:2px;background:#242d58;box-shadow:0 -7px 0 #242d58,0 7px 0 #242d58;border-radius:2px}
+  .hdr-menu{display:none}
+  @media (max-width:1099px){.hdr{height:72px;padding:0 40px}.hdr-nav,.hdr-cta .btn-line{display:none}.hdr-burger{display:flex}
+    .hdr-menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e1e1e1;padding:8px 40px 24px;flex-direction:column;gap:4px}
+    .hdr.open .hdr-menu{display:flex}
+    .hdr-menu a{font-weight:600;font-size:16px;line-height:44px;color:#626669;text-decoration:none}
+    .hdr-menu a[aria-current]{color:var(--orange)}
+    .hdr-menu .btn{align-self:flex-start;margin-top:8px;height:44px}}
+  @media (max-width:640px){.hdr{height:64px;padding:0 20px}.hdr-logo img{width:86px;height:25px}.hdr-cta .btn{height:40px;padding:0 16px;font-size:15px}.hdr-burger{margin-left:8px}.hdr-menu{padding:8px 20px 20px}}
 
   /* ---------- Сцена: десктоп 1:1 с макетом 1435×793 ---------- */
   /* сцена срезана по низу кнопки + 40 и вписана в высоту экрана под шапкой */
@@ -140,31 +148,49 @@
   .co-line{animation-name:pulseLine!important}
   @keyframes pulseLine{0%{opacity:.5;transform:scaleY(.6)}3%{opacity:1;transform:scaleY(1)}13%{opacity:1;transform:scaleY(1)}26%,100%{opacity:.5;transform:scaleY(1)}}
 
-  /* ---------- Мобайл ---------- */
-  @media (max-width:720px){
-    .hero{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:40px 20px 48px;container-type:normal}
+  /* ---------- Планшет: ручка горизонтально, подписи колонками под ней ---------- */
+  @media (max-width:1099px){
+    .hero{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:48px 40px 56px;container-type:normal}
     .copy{position:static;order:1}
-    .kicker,.title{font-size:26px;line-height:32px}
+    .kicker,.title{font-size:36px;line-height:44px}
     .title{margin-top:4px}
-    .visual{-webkit-mask:none;mask:none;position:relative;order:2;width:calc(100% + 40px);margin:16px -20px 0;aspect-ratio:2.4}
-    .art{top:50%;transform:translateY(-54%)}
-    .callouts{order:3;position:static;display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;width:100%;margin-top:8px}
-    .co{position:static;transform:none;width:auto;gap:4px;align-items:flex-start;text-align:left}
+    .visual{position:relative;order:2;width:calc(100% + 80px);margin:24px -40px 0;aspect-ratio:2.6}
+    .art{top:50%;transform:translateY(-55%)}
+    .callouts{order:3;position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%;margin-top:4px}
+    .co{position:static;transform:none;width:auto;gap:6px;align-items:flex-start;text-align:left}
     .co-head{gap:8px;font-size:14px;line-height:18px}
     .co-desc{font-size:13px;line-height:18px}
     .co-line{display:none}
     .co-desc br{display:none}
-    .cta{position:static;order:4;transform:none;margin-top:32px;gap:14px;padding:12px 24px;font-size:16px;line-height:22px}
+    .cta{position:static;order:4;transform:none;margin-top:40px;gap:16px;padding:12px 28px;font-size:18px;line-height:24px}
+    .cta img{width:110px}
+  }
+  /* ---------- Мобайл: ручка вертикально, подписи справа от деталей ---------- */
+  @media (max-width:640px){
+    .hero{--L:min(520px,62svh);display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:8px;padding:36px 20px 44px;justify-items:stretch}
+    .copy{grid-column:1/-1;text-align:center}
+    .kicker,.title{font-size:26px;line-height:32px}
+    .visual{grid-column:1;grid-row:2;order:0;width:auto;height:calc(var(--L) + 40px);aspect-ratio:auto;margin:24px 0 0 -20px;
+      -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent)}
+    .art{left:50%;top:50%;width:calc(var(--L) / .88);transform:translate(-50%,-50%) rotate(90deg) translateY(-7.5%)}
+    .callouts{grid-column:2;grid-row:2;order:0;display:block;position:relative;height:calc(var(--L) + 40px);margin:24px 0 0}
+    .co{position:absolute;left:0;right:0;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:start}
+    .co:nth-child(1){left:0;top:calc(20px + var(--L) * .142 - 9px)}
+    .co:nth-child(2){left:0;top:calc(20px + var(--L) * .411 - 9px)}
+    .co:nth-child(3){left:0;top:calc(20px + var(--L) * .689 - 9px)}
+    .co:nth-child(4){left:0;top:calc(20px + var(--L) * .947 - 9px)}
+    .co-head,.co-desc{grid-column:2}
+    .co-line{display:block;grid-column:1;grid-row:1;align-self:center;width:24px;height:1px}
+    .cta{grid-column:1/-1;justify-self:center;margin-top:48px;font-size:16px;line-height:22px;padding:12px 24px;gap:14px}
     .cta img{width:96px}
   }
-
   @media (prefers-reduced-motion:reduce){
     *,*::before{animation:none!important}
     .bg,.kicker,.title,.co,.cta{opacity:1;transform:none}
     .cta{transform:translateX(-50%)}
     .co-head,.co-desc,.co-line{opacity:1}
   }
-  @media (prefers-reduced-motion:reduce) and (max-width:720px){.cta{transform:none}}
+  @media (prefers-reduced-motion:reduce) and (max-width:1099px){.cta{transform:none}}
 </style>
 </head>
 <body>
@@ -180,6 +206,14 @@
     <a class="btn btn-fill" href="#">Купить</a>
     <a class="btn btn-line" href="#">Задать вопрос</a>
   </div>
+  <button class="hdr-burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hdrMenu"><span></span></button>
+  <nav class="hdr-menu" id="hdrMenu" aria-label="Меню">
+    <a href="#" aria-current="page">Отзывы</a>
+    <a href="#">СМИ о&nbsp;нас</a>
+    <a href="#">Полезные материалы</a>
+    <a href="#">Вопросы</a>
+    <a class="btn btn-line" href="#">Задать вопрос</a>
+  </nav>
 </header>
 <div class="stage">
 <section class="hero" aria-label="Sejaro автопен">
@@ -211,7 +245,7 @@
     </li>
     <li class="co">
       <div class="co-head"><span class="co-num">03</span><span class="co-name">Уникальный дизайн</span></div>
-      <p class="co-desc">Разработан совместно<br>с&nbsp;Ярославом Рассадиным</p>
+      <p class="co-desc">Разработан совместно <br>с&nbsp;Ярославом Рассадиным</p>
       <span class="co-line"></span>
     </li>
     <li class="co">
@@ -228,6 +262,11 @@
 </section>
 </div>
 <script>
+{
+  const h=document.querySelector('.hdr'), b=h.querySelector('.hdr-burger');
+  b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){h.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+}
 {
   const cv=document.querySelector('.laser'), cx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
