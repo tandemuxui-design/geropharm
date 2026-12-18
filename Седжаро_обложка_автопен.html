@@ -217,20 +217,23 @@
         let g=cx.createLinearGradient(x-tail,0,x,0);
         g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(.6,`rgba(255,110,20,${.55*fade})`);
         g.addColorStop(.92,`rgba(255,200,150,${.9*fade})`);g.addColorStop(1,`rgba(255,255,255,${fade})`);
-        cx.fillStyle=g;cx.fillRect(x-tail,y-1.2,tail,2.4);
-        // мягкое свечение вокруг следа
-        g=cx.createLinearGradient(x-tail,0,x,0);
-        g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(1,`rgba(255,120,30,${.35*fade})`);
-        cx.fillStyle=g;cx.fillRect(x-tail,y-H*.012,tail,H*.024);
+        // мягкое свечение вокруг следа — размытая тень, без жёстких краёв
+        cx.save();cx.shadowColor=`rgba(255,120,30,${.9*fade})`;cx.shadowBlur=Math.max(10,H*.03);
+        cx.fillStyle=g;cx.fillRect(x-tail,y-1.2,tail,2.4);cx.restore();
+        cx.fillStyle=g;cx.fillRect(x-tail,y-1,tail,2);
         if(c<SWEEP){
           // яркая головка
-          let r=cx.createRadialGradient(x,y,0,x,y,W*.05);
-          r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.12,'rgba(255,220,180,.8)');r.addColorStop(.45,'rgba(255,110,20,.3)');r.addColorStop(1,'rgba(255,90,10,0)');
-          cx.fillStyle=r;cx.beginPath();cx.ellipse(x,y,W*.05,H*.03,0,0,7);cx.fill();
+          // мягкий ореол: градиент растянут по горизонтали и гаснет до нуля, без жёсткого края
+          const soft=(rx,ry,stops)=>{cx.save();cx.translate(x,y);cx.scale(1,ry/rx);
+            const g=cx.createRadialGradient(0,0,0,0,0,rx);stops.forEach(([o,c])=>g.addColorStop(o,c));
+            cx.fillStyle=g;cx.fillRect(-rx,-rx,rx*2,rx*2);cx.restore()};
+          soft(W*.09,H*.07,[[0,'rgba(255,170,100,.35)'],[.35,'rgba(255,120,40,.16)'],[.7,'rgba(255,100,20,.05)'],[1,'rgba(255,90,10,0)']]);
+          soft(W*.03,H*.022,[[0,'rgba(255,255,255,.9)'],[.25,'rgba(255,225,190,.55)'],[.6,'rgba(255,140,60,.18)'],[1,'rgba(255,110,30,0)']]);
           // засвет отражения на полу и низа ручки
-          r=cx.createRadialGradient(x,y,0,x,y,W*.11);
-          r.addColorStop(0,'rgba(255,160,90,.32)');r.addColorStop(1,'rgba(255,120,40,0)');
-          cx.fillStyle=r;cx.beginPath();cx.ellipse(x,y+H*.04,W*.11,H*.11,0,0,7);cx.fill();
+          cx.save();cx.translate(x,y+H*.04);cx.scale(1,.55);
+          const rg=cx.createRadialGradient(0,0,0,0,0,W*.12);
+          rg.addColorStop(0,'rgba(255,160,90,.26)');rg.addColorStop(.5,'rgba(255,130,50,.08)');rg.addColorStop(1,'rgba(255,120,40,0)');
+          cx.fillStyle=rg;cx.fillRect(-W*.12,-W*.12,W*.24,W*.24);cx.restore();
           // искры
           if(x>0&&x<W) for(let i=0;i<3;i++) sparks.push({x,y,vx:(-.2-Math.random()*.8)*W*.25,vy:(-Math.random()*.6-.1)*H*.6,l:.35+Math.random()*.45,a:0});
         }
